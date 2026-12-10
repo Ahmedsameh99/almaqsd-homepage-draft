@@ -456,6 +456,26 @@ body{font-size:17px;line-height:1.6}
   .gal a:nth-child(2n){min-height:200px}
   .card-s__img{height:210px}
 }
+
+/* ==== VARIANT B: static 4x2 grid at desktop, no pinning ==== */
+@media (min-width:1025px){
+  .rail{height:auto}
+  .rail__stick{position:static;height:auto;padding-block:0;overflow:visible}
+  .rail__track{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;transform:none!important;padding-inline:0}
+  .rail__hint{display:none}
+  .card-s,.card-s.is-active{flex:none;height:auto;align-self:stretch;padding:0 22px 24px;align-items:stretch}
+  .card-s h3,.card-s p,.card-s .card-s__n,.card-s .card-s__meter,.card-s .card-s__foot{opacity:1!important;pointer-events:auto!important;display:block}
+  .card-s p{margin:0}
+  .card-s .card-s__n{display:block}
+  .card-s .card-s__media{display:block!important;height:clamp(150px,14vw,186px);flex:0 0 auto;min-height:0;margin:0 -22px 16px;width:auto}
+  .card-s .card-s__img{height:clamp(150px,14vw,186px)}
+  .card-s .card-s__icon{width:38px;height:38px;border-radius:11px;inset-inline-start:14px;bottom:12px}
+  .card-s .card-s__icon svg{width:19px;height:19px}
+  .card-s h3{margin:0;padding:0;text-align:start;font-size:clamp(19px,1.6vw,22px)}
+  .card-s::after{display:none}
+  .card-s:not(.is-active){background:rgba(10,17,32,.05);align-items:stretch}
+  .card-s:not(.is-active) .card-s__bar{display:block}
+}
 </style>
 </head>
 <body>
@@ -934,4 +954,4 @@ body{font-size:17px;line-height:1.6}
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
 </script>
 </body>
-                          </html>
+  </html>
