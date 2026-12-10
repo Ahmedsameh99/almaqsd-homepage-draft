@@ -344,12 +344,12 @@ body{font-size:17px;line-height:1.6}
 /* hero depth */
 .hero{position:relative;overflow:hidden;padding-bottom:104px}
 .hero__bg{z-index:0}
-.hero__mesh{position:absolute;inset:-12%;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+.hero__mesh{position:absolute;inset:-12%;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:screen;
   background:
-    radial-gradient(36% 40% at 24% 26%,rgba(16,172,175,.55),transparent 70%),
-    radial-gradient(32% 36% at 78% 16%,rgba(255,144,8,.28),transparent 72%),
-    radial-gradient(44% 48% at 64% 84%,rgba(16,172,175,.3),transparent 70%);
-  filter:blur(20px);animation:meshDrift 26s ease-in-out infinite alternate}
+    radial-gradient(30% 34% at 19% 21%,rgba(16,172,175,.6),transparent 60%),
+    radial-gradient(26% 30% at 83% 13%,rgba(255,144,8,.34),transparent 62%),
+    radial-gradient(32% 36% at 71% 88%,rgba(16,172,175,.34),transparent 60%);
+  filter:blur(26px);animation:meshDrift 26s ease-in-out infinite alternate}
 @keyframes meshDrift{0%{transform:translate3d(-2%,1%,0) scale(1.04)}100%{transform:translate3d(3%,-2%,0) scale(1.16)}}
 .hero::after{z-index:2}
 .hero .wrap{position:relative;z-index:3}
@@ -926,4 +926,4 @@ body{font-size:17px;line-height:1.6}
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
 </script>
 </body>
-             </html>
+            </html>
