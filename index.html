@@ -78,6 +78,11 @@ ul{margin:0;padding:0;list-style:none}
 .btn svg{width:16px;height:16px;flex:none;transition:transform .4s var(--ease)}
 .btn:hover svg{transform:translateX(-4px)}
 .nav__cta{height:44px;padding:0 20px;font-size:14px}
+.nav.on-light .nav__links{border-color:rgba(10,17,32,.14);background:rgba(10,17,32,.04)}
+.nav.on-light .nav__links a{color:#33475C}
+.nav.on-light .nav__links a:hover{background:rgba(10,17,32,.07);color:#0A1120}
+.nav.on-light .burger span{background:#0A1120}
+.nav.is-stuck.on-light{background:rgba(244,247,250,.86);border-bottom-color:var(--line)}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-d);place-items:center}
 .burger span{display:block;width:18px;height:2px;background:#E6F0F7;margin:3px auto;transition:.3s}
 /* ---------- hero ---------- */
@@ -133,6 +138,8 @@ ul{margin:0;padding:0;list-style:none}
 .card-s p{font-size:14.5px;line-height:1.7;color:var(--mut)}
 .card-s__foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.card-s::after{content:attr(data-n);position:absolute;inset-inline-end:12px;top:2px;font-size:104px;font-weight:700;line-height:1;color:rgba(10,17,32,.045);letter-spacing:-.04em;pointer-events:none}
+.card-s__meter{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc) 0 62%,rgba(10,17,32,.08) 62% 100%);margin-top:2px}
 .card-s__bar{position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc-2));transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
 .card-s:hover .card-s__bar{transform:scaleX(1)}
 .rail__hint{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);margin-top:18px}
@@ -392,14 +399,14 @@ ul{margin:0;padding:0;list-style:none}
         <p class="lead" data-rev style="max-width:360px">خدمات تسويق إلكتروني مترابطة تعمل معًا لبناء حضور أقوى، وجذب عملاء أكثر، ونتائج يمكن قياسها.</p>
       </div>
       <div class="rail__track" id="railTrack">
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
-        <article class="card-s"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
+        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
+        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
+        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
+        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
+        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
+        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
+        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
+        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
       </div>
       <div class="wrap">
         <div class="rail__hint"><span>اسحب</span><div class="rail__bar"><i id="railBar"></i></div><span>08 خدمات</span></div>
@@ -617,6 +624,9 @@ ul{margin:0;padding:0;list-style:none}
     nav.classList.toggle('is-stuck', y>24);
     var h=document.documentElement.scrollHeight-window.innerHeight;
     bar.style.width=(h>0? (y/h*100):0)+'%';
+    var onLight=false, secs=document.querySelectorAll('section');
+    for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect(); if(r.top<=80&&r.bottom>80){onLight=secs[i].classList.contains('sec--light')||secs[i].classList.contains('sec--acc');break;}}
+    nav.classList.toggle('on-light',onLight);
     rail();
   }
   addEventListener('scroll',onScroll,{passive:true});
@@ -677,4 +687,4 @@ ul{margin:0;padding:0;list-style:none}
 })();
 </script>
 </body>
-                                                                                                                                                                         </html>
+  </html>
