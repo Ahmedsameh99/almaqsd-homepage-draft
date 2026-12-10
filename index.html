@@ -54,7 +54,7 @@ ul{margin:0;padding:0;list-style:none}
 .sec--light .eb,.sec--acc .eb{border-color:var(--line);color:var(--ink);background:rgba(10,17,32,.04)}
 @keyframes blink{50%{opacity:.3}}
 /* ---------- reveal ---------- */
-[data-rev]{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform 1s var(--ease)}
+[data-rev]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .75s var(--ease)}
 [data-rev].in{opacity:1;transform:none}
 .mask{display:block;overflow:hidden;padding-block:.02em}
 .mask>span{display:block;transform:translateY(110%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
@@ -133,7 +133,8 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- section head ---------- */
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,48px)}
 .shead__l{display:flex;flex-direction:column;gap:16px;max-width:760px}
-.shead__num{font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:500}
+.shead__num{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:500}
+.shead__num::before{content:"";width:34px;height:1px;background:currentColor;opacity:.5;flex:0 0 auto}
 /* ---------- pinned services rail ---------- */
 .rail{position:relative;height:340vh}
 .rail__stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:56px;gap:10px}
@@ -189,7 +190,7 @@ ul{margin:0;padding:0;list-style:none}
 .acc-cell span{display:block;margin-top:10px;font-size:13.5px;line-height:1.5;color:#08323B}
 /* ---------- gallery ---------- */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.gal a{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0B1118;min-height:230px;display:flex;align-items:flex-end;padding:20px;transition:transform .5s var(--ease),box-shadow .5s ease}
+.gal a{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0B1118;min-height:230px;display:flex;align-items:flex-end;padding:20px;transition:transform .35s var(--ease),box-shadow .35s ease}
 .gal a:nth-child(1){grid-column:span 4;min-height:330px}
 .gal a:nth-child(2){grid-column:span 2;min-height:330px}
 .gal a:nth-child(3),.gal a:nth-child(4),.gal a:nth-child(5){grid-column:span 2}
@@ -413,10 +414,10 @@ body{font-size:17px;line-height:1.6}
 .gal a:nth-child(4){grid-column:span 7;min-height:300px}
 .gal a:nth-child(5){grid-column:span 6;min-height:340px}
 .gal a:nth-child(6){grid-column:span 6;min-height:340px}
-.gal a span{transition:opacity .45s ease,transform .6s var(--ease);opacity:0;transform:translateY(8px)}
-.gal a:hover span,.gal a:focus-visible span{opacity:1;transform:none}
+.gal a span{display:block;transition:opacity .4s ease,transform .5s var(--ease);opacity:.86}
+.gal a:hover span,.gal a:focus-visible span{opacity:1}
 @media (hover:none){.gal a span{opacity:1;transform:none}}
-.gal__img{transition:transform .9s var(--ease)}
+.gal__img{transition:transform .6s var(--ease)}
 .gal a:hover .gal__img{transform:scale(1.05)}
 
 /* testimonials */
@@ -589,7 +590,7 @@ body{font-size:17px;line-height:1.6}
 </section>
 
 <!-- 2 · NUMBERS -->
-<section class="sec sec--light sec--tight" id="numbers">
+<section class="sec sec--light" id="numbers">
   <div class="wrap band">
     <div class="band__head">
       <p class="shead__num" data-rev>02 — المقصد بالأرقام</p>
@@ -831,7 +832,7 @@ body{font-size:17px;line-height:1.6}
 </section>
 
 <!-- 11 · FAQ (light) -->
-<section class="sec sec--light sec--tight" id="faq">
+<section class="sec sec--light" id="faq">
   <div class="wrap split split--faq">
     <div>
       <p class="shead__num" data-rev>11 — الأسئلة الشائعة</p>
@@ -902,7 +903,7 @@ body{font-size:17px;line-height:1.6}
 
   /* reveal on view */
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    es.forEach(function(e,i){ if(e.isIntersecting){ e.target.style.transitionDelay=Math.min(i*70,240)+'ms'; e.target.classList.add('in'); io.unobserve(e.target);} });
   },{rootMargin:'0px 0px -8% 0px',threshold:0});
   document.querySelectorAll('[data-rev], .mask').forEach(function(el){ io.observe(el); });
 
@@ -963,4 +964,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-              </html>
+                                          </html>
