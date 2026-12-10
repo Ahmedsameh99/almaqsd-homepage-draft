@@ -8,7 +8,7 @@
 <meta name="description" content="المقصد وكالة تسويق إلكتروني في السعودية: استراتيجية، SEO، إعلانات مدفوعة، ومحتوى يبني حضورًا رقميًا ويجذب عملاء يمكن قياسه شهرًا بشهر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A1120; --ink-2:#101A2E; --ink-3:#16223A;
@@ -339,6 +339,113 @@ body{font-size:17px;line-height:1.6}
   #numbers{padding-bottom:44px}
   .radar{max-width:min(100%,300px)}
 }
+
+/* ===== visual richness pass ===== */
+/* hero depth */
+.hero{position:relative;overflow:hidden;padding-bottom:104px}
+.hero__bg{z-index:0}
+.hero__mesh{position:absolute;inset:-12%;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background:
+    radial-gradient(36% 40% at 24% 26%,rgba(16,172,175,.55),transparent 70%),
+    radial-gradient(32% 36% at 78% 16%,rgba(255,144,8,.28),transparent 72%),
+    radial-gradient(44% 48% at 64% 84%,rgba(16,172,175,.3),transparent 70%);
+  filter:blur(20px);animation:meshDrift 26s ease-in-out infinite alternate}
+@keyframes meshDrift{0%{transform:translate3d(-2%,1%,0) scale(1.04)}100%{transform:translate3d(3%,-2%,0) scale(1.16)}}
+.hero::after{z-index:2}
+.hero .wrap{position:relative;z-index:3}
+.hero__strip{position:absolute;inset-inline:0;bottom:0;z-index:3;border-top:1px solid var(--line-d);
+  background:linear-gradient(180deg,rgba(10,17,32,.15),rgba(10,17,32,.72));backdrop-filter:blur(8px)}
+.hero__strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-block:14px}
+.hero__strip-in>div{display:flex;align-items:baseline;gap:8px;justify-content:center}
+.hero__strip b{font-size:22px;font-weight:600;color:#fff;line-height:1}
+.hero__strip span{font-size:12px;color:#CBDCE8}
+
+/* logo marquee */
+.logos{background:var(--paper);border-bottom:1px solid var(--line);padding-block:22px}
+.logos__in{display:flex;align-items:center;gap:24px}
+.logos__lbl{flex:none;font-size:12px;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.logos__mask{position:relative;flex:1;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.logos__track{display:flex;gap:46px;width:max-content;direction:ltr;animation:logoScroll 40s linear infinite}
+.logos__mask:hover .logos__track{animation-play-state:paused}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#5A6B7E;
+  filter:grayscale(1);opacity:.72;white-space:nowrap;transition:filter .35s ease,opacity .35s ease,color .35s ease}
+.logo:hover{filter:none;opacity:1;color:var(--acc)}
+.logo i{width:20px;height:20px;border-radius:6px;display:block;background:linear-gradient(135deg,var(--acc),var(--acc-2))}
+@keyframes logoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .logos__track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:26px}
+  .hero__mesh{animation:none}
+}
+
+/* service cards */
+.card-s{padding:0 24px 26px}
+.card-s__media{order:-1;position:relative;margin:0 -24px 18px;overflow:hidden;border-radius:18px 18px 0 0}
+.card-s__img{width:100%;height:clamp(180px,19vw,240px);object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.card-s__media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,17,32,.02) 0%,rgba(10,17,32,.14) 46%,rgba(10,17,32,.62) 100%)}
+.card-s__icon{position:absolute;inset-inline-start:16px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;background:var(--acc-x,var(--acc));color:#fff;
+  box-shadow:0 12px 26px -12px rgba(10,17,32,.7);transition:transform .5s var(--ease)}
+.card-s__icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card-s:hover .card-s__img{transform:scale(1.06)}
+.card-s:hover .card-s__icon{transform:translateY(-3px)}
+.card-s.is-active:hover{border-color:var(--acc-x,var(--acc))}
+.card-s:not(.is-active) .card-s__media{display:none}
+.card-s:not(.is-active){padding:26px 24px 28px}
+
+/* work gallery: varied rhythm */
+.gal{grid-template-columns:repeat(12,1fr);gap:16px}
+.gal a:nth-child(1){grid-column:span 7;min-height:400px}
+.gal a:nth-child(2){grid-column:span 5;min-height:400px}
+.gal a:nth-child(3){grid-column:span 5;min-height:300px}
+.gal a:nth-child(4){grid-column:span 7;min-height:300px}
+.gal a:nth-child(5){grid-column:span 6;min-height:340px}
+.gal a:nth-child(6){grid-column:span 6;min-height:340px}
+.gal a span{transition:opacity .45s ease,transform .6s var(--ease);opacity:0;transform:translateY(8px)}
+.gal a:hover span,.gal a:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.gal a span{opacity:1;transform:none}}
+.gal__img{transition:transform .9s var(--ease)}
+.gal a:hover .gal__img{transform:scale(1.05)}
+
+/* testimonials */
+.qstars{color:var(--acc-2);font-size:14px;letter-spacing:4px;margin-bottom:12px;line-height:1}
+
+/* cta band before the footer */
+#booking{position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 82% 0%,rgba(16,172,175,.3),transparent 62%),
+    radial-gradient(90% 80% at 6% 100%,rgba(255,144,8,.16),transparent 62%),
+    var(--ink)}
+#booking::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(90deg,rgba(233,242,248,.07) 1px,transparent 1px),
+                   linear-gradient(0deg,rgba(233,242,248,.07) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(72% 72% at 50% 42%,#000,transparent);
+  mask-image:radial-gradient(72% 72% at 50% 42%,#000,transparent)}
+#booking>.wrap{position:relative;z-index:2}
+
+/* tap targets */
+.ftr li a{display:inline-flex;align-items:center;min-height:44px;padding-block:11px}
+.drawer a,.drawer__links a,.drawer nav a{min-height:44px;display:flex;align-items:center}
+
+@media (max-width:1024px){
+  .gal a:nth-child(n){grid-column:span 6;min-height:260px}
+}
+@media (max-width:640px){
+  .hero{padding-bottom:96px}
+  .hero__strip-in{grid-template-columns:repeat(2,1fr);gap:8px 14px;padding-block:12px}
+  .hero__strip b{font-size:18px}
+  .hero__strip span{font-size:11.5px}
+  .logos__in{flex-direction:column;align-items:stretch;gap:12px}
+  .logos__lbl{align-self:flex-start}
+  .logo{font-size:15px}
+  .gal{grid-template-columns:1fr}
+  .gal a:nth-child(n){grid-column:span 1;min-height:240px}
+  .gal a:nth-child(2n){min-height:200px}
+  .card-s__img{height:210px}
+}
 </style>
 </head>
 <body>
@@ -365,7 +472,8 @@ body{font-size:17px;line-height:1.6}
 <main id="top">
 <!-- 1 · HERO -->
 <section class="hero sec--dark">
-  <img class="hero__bg" src="https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true">
+  <div class="hero__mesh" aria-hidden="true"></div>
+  <img class="hero__bg" src="https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="100vw" decoding="async" width="1800" height="1000" fetchpriority="high" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="hero__copy">
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
@@ -406,6 +514,35 @@ body{font-size:17px;line-height:1.6}
             <span style="display:block;font-size:12px;color:var(--mut-d)">تخرج منها بخطة أولية مكتوبة</span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="hero__strip">
+      <div class="wrap hero__strip-in">
+        <div><b>8</b><span>خدمات متكاملة</span></div>
+        <div><b>4</b><span>مراحل عمل</span></div>
+        <div><b>30</b><span>دقيقة جلسة</span></div>
+        <div><b>24</b><span>ساعة رد</span></div>
+      </div>
+    </div>
+  
+</section>
+
+<!-- PLACEHOLDER wordmarks: invented names for layout only, not real clients -->
+<section class="logos" aria-label="عملاء وشركاء (نماذج)">
+  <div class="wrap logos__in">
+    <span class="logos__lbl">عملاء وشركاء</span>
+    <div class="logos__mask">
+      <div class="logos__track" id="logoTrack">
+        <span class="logo"><i></i>مجموعة الرياض</span>
+        <span class="logo"><i></i>أفق العقارية</span>
+        <span class="logo"><i></i>بيت التمور</span>
+        <span class="logo"><i></i>عيادات النخيل</span>
+        <span class="logo"><i></i>متاجر الواحة</span>
+        <span class="logo"><i></i>مؤسسة الفيصل</span>
+        <span class="logo"><i></i>مطاعم الريف</span>
+        <span class="logo"><i></i>شركة سدرة</span>
       </div>
     </div>
   </div>
@@ -487,14 +624,14 @@ body{font-size:17px;line-height:1.6}
         <p class="lead" data-rev style="max-width:360px">خدمات تسويق إلكتروني مترابطة تعمل معًا لبناء حضور أقوى، وجذب عملاء أكثر، ونتائج يمكن قياسها.</p>
       </div>
       <div class="rail__track" id="railTrack">
-        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
-        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
-        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
-        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
-        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
-        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
-        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
-        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
+        <article class="card-s" data-n="01" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
+        <article class="card-s" data-n="02" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
+        <article class="card-s" data-n="03" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 10.8l7.2-3.4M8.4 13.2l7.2 3.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
+        <article class="card-s" data-n="04" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h2l2.4 9.2h9.2L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
+        <article class="card-s" data-n="05" style="--acc-x:#E07B00"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4z"/><path d="M14 6l4 4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
+        <article class="card-s" data-n="06" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
+        <article class="card-s" data-n="07" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
+        <article class="card-s" data-n="08" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10H5.2L4 9z"/><path d="M8 9a4 4 0 018 0"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
       </div>
       <div class="wrap">
         <div class="rail__hint"><span>اسحب</span><div class="rail__bar"><i id="railBar"></i></div><span>08 خدمات</span></div>
@@ -515,21 +652,21 @@ body{font-size:17px;line-height:1.6}
     </div>
     <div class="cases">
       <article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
+        <img class="case__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="900" height="600" alt="" loading="lazy">
         <span class="case__tag">متجر إلكتروني · Google Ads + SEO</span>
         <h3>كيف رفعنا طلبات متجر في القطاع الغذائي</h3>
         <p>إعادة بناء بنية الحملات، وتتبع تحويلات دقيق، وصفحات هبوط أخف. النتيجة: طلبات أكثر بتكلفة أقل لكل طلب.</p>
         <div class="case__m"><div><b class="ph">—</b><span>تكلفة الطلب</span></div><div><b class="ph">—</b><span>معدل التحويل</span></div><div><b class="ph">—</b><span>المدة</span></div></div>
       </article>
       <article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
+        <img class="case__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="900" height="600" alt="" loading="lazy">
         <span class="case__tag">عيادة · SEO محلي</span>
         <h3>من صفحة رابعة إلى الثلاثة الأوائل</h3>
         <p>تحسين الصفحات المحلية، وبنية الخدمات، ومحتوى يجيب على أسئلة المرضى قبل الحجز.</p>
         <div class="case__m"><div><b class="ph">—</b><span>كلمات في الصفحة الأولى</span></div><div><b class="ph">—</b><span>زيارات عضوية</span></div><div><b class="ph">—</b><span>المدة</span></div></div>
       </article>
       <article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
+        <img class="case__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="900" height="600" alt="" loading="lazy">
         <span class="case__tag">خدمات B2B · توليد عملاء</span>
         <h3>فرص بيع مؤهلة بدل استفسارات عامة</h3>
         <p>نموذج تأهيل، وتتبع مصدر كل فرصة، وربط الحملات بمرحلة البيع لا بالنقرة فقط.</p>
@@ -590,11 +727,11 @@ body{font-size:17px;line-height:1.6}
       <p class="lead" data-rev style="max-width:340px">نماذج من الحملات، والتصميمات، والمحتوى، والهويات، وصفحات الهبوط.</p>
     </div>
     <div class="gal">
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>هوية بصرية</b><small>علامة خدمات</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>صفحة هبوط</b><small>عيادة أسنان</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>خطة محتوى</b><small>متجر إلكتروني</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>حملة مؤثرين</b><small>قطاع مطاعم</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>هوية بصرية</b><small>علامة خدمات</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>صفحة هبوط</b><small>عيادة أسنان</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>خطة محتوى</b><small>متجر إلكتروني</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>حملة مؤثرين</b><small>قطاع مطاعم</small></span></a>
     </div>
     <p class="note" data-rev>الصور نماذج بصرية من مكتبة Pexels المجانية، تُستبدل بصور أعمال المقصد الحقيقية.</p>
   </div>
@@ -611,16 +748,19 @@ body{font-size:17px;line-height:1.6}
     </div>
     <div class="quotes">
       <article class="quote" data-rev>
+        <div class="qstars" aria-label="5 من 5">★★★★★</div>
         <p>”كنا نصرف ميزانية إعلانية بلا قياس واضح. بعد المدة مع المقصد صرنا نعرف تكلفة كل عميل، وانخفضت النسبة.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
       <article class="quote" data-rev>
+        <div class="qstars" aria-label="5 من 5">★★★★★</div>
         <p>”أول مرة نشوف تقرير يشرح لنا بالأرقام أين يذهب كل ريال، وما الذي يجب أن نوقفه.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
       <article class="quote" data-rev>
+        <div class="qstars" aria-label="5 من 5">★★★★★</div>
         <p>”التنفيذ كان أسرع مما توقعنا، والتواصل واضح. الفريق يقول ما يمكن وما لا يمكن.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
     </div>
     <p class="note" data-rev style="color:var(--mut-d)">النصوص أعلاه نماذج تحريرية بانتظار موافقة العملاء على النشر.</p>
@@ -780,5 +920,8 @@ body{font-size:17px;line-height:1.6}
   onScroll();
 })();
 </script>
+<script>
+(function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
+</script>
 </body>
-  </html>
+</html>
