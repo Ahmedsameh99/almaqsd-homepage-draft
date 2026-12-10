@@ -89,6 +89,9 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:40px;overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(60% 60% at 30% 0%,rgba(16,172,175,.22),transparent 70%),radial-gradient(50% 50% at 85% 10%,rgba(255,144,8,.12),transparent 70%);pointer-events:none}
+.hero::before{display:none}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0;filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,13,.84) 0%,rgba(5,9,13,.56) 40%,rgba(5,9,13,.95) 100%),radial-gradient(70% 55% at 50% 28%,rgba(16,172,175,.18),transparent 72%)}
 .hero__copy{max-width:1020px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;position:relative;z-index:2}
 .hero__acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .hero__note{font-size:13px;color:var(--mut-d)}
@@ -146,6 +149,7 @@ ul{margin:0;padding:0;list-style:none}
 .card-s::after{content:attr(data-n);position:absolute;inset-inline-end:12px;top:2px;font-size:104px;font-weight:700;line-height:1;color:rgba(10,17,32,.045);letter-spacing:-.04em;pointer-events:none}
 .card-s:not(.is-active)::after{inset:0;display:grid;place-items:center;font-size:52px;color:rgba(10,17,32,.13);letter-spacing:0}
 .card-s:not(.is-active):hover::after{color:rgba(16,172,175,.5)}
+.card-s__img{height:150px;width:100%;object-fit:cover;border-radius:14px;display:block}
 .card-s__viz{height:104px;border-radius:14px;margin-top:4px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(16,172,175,.16),rgba(255,144,8,.09) 70%,rgba(10,17,32,.03))}
 .card-s__viz::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(10,17,32,.06) 0 1px,transparent 1px 16px)}
 .card-s__viz::after{content:"";position:absolute;left:18px;right:18px;bottom:18px;height:34px;background:linear-gradient(90deg,var(--acc) 0 18%,rgba(16,172,175,.45) 18% 34%,rgba(10,17,32,.14) 34% 52%,rgba(255,144,8,.5) 52% 68%,rgba(10,17,32,.14) 68% 100%);border-radius:8px;mask:linear-gradient(180deg,transparent 0 22%,#000 22%)}
@@ -160,6 +164,7 @@ ul{margin:0;padding:0;list-style:none}
 .case{border:1px solid var(--line-d);border-radius:var(--r);padding:24px;background:linear-gradient(180deg,rgba(233,242,248,.06),rgba(233,242,248,.02));display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--ease),border-color .4s ease,background .4s ease}
 .case:hover{transform:translateY(-5px);border-color:rgba(16,172,175,.5)}
 .case__tag{font-size:11.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
+.case__img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:16px;display:block;opacity:.92}
 .case h3{font-size:clamp(19px,1.7vw,24px);line-height:1.25}
 .case p{font-size:14px;color:var(--mut-d);line-height:1.7}
 .case__m{margin-top:auto;display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line-d)}
@@ -182,20 +187,22 @@ ul{margin:0;padding:0;list-style:none}
 .acc-cell span{display:block;margin-top:10px;font-size:13.5px;line-height:1.5;color:#08323B}
 /* ---------- gallery ---------- */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.gal a{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#E3EBF2,#F7FAFC);min-height:230px;display:flex;align-items:flex-end;padding:20px;transition:transform .5s var(--ease),box-shadow .5s ease}
+.gal a{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0B1118;min-height:230px;display:flex;align-items:flex-end;padding:20px;transition:transform .5s var(--ease),box-shadow .5s ease}
 .gal a:nth-child(1){grid-column:span 4;min-height:330px}
 .gal a:nth-child(2){grid-column:span 2;min-height:330px}
 .gal a:nth-child(3),.gal a:nth-child(4),.gal a:nth-child(5){grid-column:span 2}
 .gal a:hover{transform:translateY(-5px);box-shadow:0 26px 50px -32px rgba(10,17,32,.4)}
 .gal b{font-size:16px;font-weight:600;position:relative;z-index:2}
 .gal small{display:block;font-size:12px;color:var(--mut);margin-top:4px;position:relative;z-index:2}
-.gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(255,255,255,.85));z-index:1}
+.gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,14,.02) 35%,rgba(6,10,14,.78));z-index:1}
+.gal__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.gal b{color:#fff}.gal small{color:rgba(255,255,255,.82)}
 /* ---------- testimonials ---------- */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .quote{border:1px solid var(--line-d);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px;background:rgba(233,242,248,.04)}
 .quote p{font-size:15.5px;line-height:1.8;color:#DCE8F1}
 .quote__who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.quote__av{width:38px;height:38px;border-radius:50%;background:rgba(16,172,175,.2);border:1px solid rgba(16,172,175,.4);display:grid;place-items:center;font-size:13px;color:#BFE9EA}
+.quote__av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:rgba(16,172,175,.2);border:1px solid rgba(16,172,175,.4);display:grid;place-items:center;font-size:13px;color:#BFE9EA}
 .quote__who b{font-size:13.5px;display:block}
 .quote__who span{font-size:12px;color:var(--mut-d)}
 /* ---------- faq ---------- */
@@ -302,6 +309,7 @@ ul{margin:0;padding:0;list-style:none}
 <main id="top">
 <!-- 1 · HERO -->
 <section class="hero sec--dark">
+  <img class="hero__bg" src="https://images.pexels.com/photos/39016620/pexels-photo-39016620.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="hero__copy">
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
@@ -416,14 +424,14 @@ ul{margin:0;padding:0;list-style:none}
         <p class="lead" data-rev style="max-width:360px">خدمات تسويق إلكتروني مترابطة تعمل معًا لبناء حضور أقوى، وجذب عملاء أكثر، ونتائج يمكن قياسها.</p>
       </div>
       <div class="rail__track" id="railTrack">
-        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
-        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
-        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
-        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
-        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
-        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
-        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
-        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
+        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/5466250/pexels-photo-5466250.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
+        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
+        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/6833328/pexels-photo-6833328.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
+        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/30470954/pexels-photo-30470954.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
+        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
+        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7108077/pexels-photo-7108077.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
+        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/7970850/pexels-photo-7970850.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
+        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><img class="card-s__viz card-s__img" src="https://images.pexels.com/photos/6476258/pexels-photo-6476258.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
       </div>
       <div class="wrap">
         <div class="rail__hint"><span>اسحب</span><div class="rail__bar"><i id="railBar"></i></div><span>08 خدمات</span></div>
@@ -444,18 +452,21 @@ ul{margin:0;padding:0;list-style:none}
     </div>
     <div class="cases">
       <article class="case" data-rev>
+        <img class="case__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
         <span class="case__tag">متجر إلكتروني · Google Ads + SEO</span>
         <h3>كيف رفعنا طلبات متجر في القطاع الغذائي</h3>
         <p>إعادة بناء بنية الحملات، وتتبع تحويلات دقيق، وصفحات هبوط أخف. النتيجة: طلبات أكثر بتكلفة أقل لكل طلب.</p>
         <div class="case__m"><div><b class="ph">—</b><span>تكلفة الطلب</span></div><div><b class="ph">—</b><span>معدل التحويل</span></div><div><b class="ph">—</b><span>المدة</span></div></div>
       </article>
       <article class="case" data-rev>
+        <img class="case__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
         <span class="case__tag">عيادة · SEO محلي</span>
         <h3>من صفحة رابعة إلى الثلاثة الأوائل</h3>
         <p>تحسين الصفحات المحلية، وبنية الخدمات، ومحتوى يجيب على أسئلة المرضى قبل الحجز.</p>
         <div class="case__m"><div><b class="ph">—</b><span>كلمات في الصفحة الأولى</span></div><div><b class="ph">—</b><span>زيارات عضوية</span></div><div><b class="ph">—</b><span>المدة</span></div></div>
       </article>
       <article class="case" data-rev>
+        <img class="case__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy">
         <span class="case__tag">خدمات B2B · توليد عملاء</span>
         <h3>فرص بيع مؤهلة بدل استفسارات عامة</h3>
         <p>نموذج تأهيل، وتتبع مصدر كل فرصة، وربط الحملات بمرحلة البيع لا بالنقرة فقط.</p>
@@ -516,13 +527,13 @@ ul{margin:0;padding:0;list-style:none}
       <p class="lead" data-rev style="max-width:340px">نماذج من الحملات، والتصميمات، والمحتوى، والهويات، وصفحات الهبوط.</p>
     </div>
     <div class="gal">
-      <a href="#booking" data-rev><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok <span class="ph">صورة العمل</span></small></span></a>
-      <a href="#booking" data-rev><span><b>هوية بصرية</b><small>علامة خدمات <span class="ph">صورة العمل</span></small></span></a>
-      <a href="#booking" data-rev><span><b>صفحة هبوط</b><small>عيادة أسنان <span class="ph">صورة العمل</span></small></span></a>
-      <a href="#booking" data-rev><span><b>خطة محتوى</b><small>متجر إلكتروني <span class="ph">صورة العمل</span></small></span></a>
-      <a href="#booking" data-rev><span><b>حملة مؤثرين</b><small>قطاع مطاعم <span class="ph">صورة العمل</span></small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/6476185/pexels-photo-6476185.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>هوية بصرية</b><small>علامة خدمات</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/2818118/pexels-photo-2818118.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>صفحة هبوط</b><small>عيادة أسنان</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>خطة محتوى</b><small>متجر إلكتروني</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/17049554/pexels-photo-17049554.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy"><span><b>حملة مؤثرين</b><small>قطاع مطاعم</small></span></a>
     </div>
-    <p class="note" data-rev>الخانات الرمادية أماكن محفوظة لصور الأعمال الحقيقية.</p>
+    <p class="note" data-rev>الصور نماذج بصرية من مكتبة Pexels المجانية، تُستبدل بصور أعمال المقصد الحقيقية.</p>
   </div>
 </section>
 
@@ -538,15 +549,15 @@ ul{margin:0;padding:0;list-style:none}
     <div class="quotes">
       <article class="quote" data-rev>
         <p>”كنا نصرف ميزانية إعلانية بلا قياس واضح. بعد المدة مع المقصد صرنا نعرف تكلفة كل عميل، وانخفضت النسبة.“</p>
-        <div class="quote__who"><span class="quote__av">؟</span><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
       <article class="quote" data-rev>
         <p>”أول مرة نشوف تقرير يشرح لنا بالأرقام أين يذهب كل ريال، وما الذي يجب أن نوقفه.“</p>
-        <div class="quote__who"><span class="quote__av">؟</span><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
       <article class="quote" data-rev>
         <p>”التنفيذ كان أسرع مما توقعنا، والتواصل واضح. الفريق يقول ما يمكن وما لا يمكن.“</p>
-        <div class="quote__who"><span class="quote__av">؟</span><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
       </article>
     </div>
     <p class="note" data-rev style="color:var(--mut-d)">النصوص أعلاه نماذج تحريرية بانتظار موافقة العملاء على النشر.</p>
@@ -707,4 +718,4 @@ ul{margin:0;padding:0;list-style:none}
 })();
 </script>
 </body>
-          </html>
+  </html>
