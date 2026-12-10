@@ -393,8 +393,11 @@ body{font-size:17px;line-height:1.6}
 .card-s:hover .card-s__icon{transform:translateY(-3px)}
 .card-s.is-active:hover{border-color:var(--acc-x,var(--acc))}
 @media (min-width:1025px){
-  .card-s:not(.is-active) .card-s__media{display:none}
-  .card-s:not(.is-active){padding:26px 24px 28px}
+  .card-s:not(.is-active) .card-s__media{height:72px;margin-bottom:14px}
+  .card-s:not(.is-active) .card-s__img{height:72px}
+  .card-s:not(.is-active) .card-s__icon{width:26px;height:26px;border-radius:8px;inset-inline-start:8px;bottom:8px}
+  .card-s:not(.is-active) .card-s__icon svg{width:14px;height:14px}
+  .card-s:not(.is-active){padding:0 24px 18px}
 }
 
 /* work gallery: varied rhythm */
@@ -926,4 +929,4 @@ body{font-size:17px;line-height:1.6}
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
 </script>
 </body>
-            </html>
+                                         </html>
