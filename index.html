@@ -395,13 +395,13 @@ body{font-size:17px;line-height:1.6}
 .card-s:hover .card-s__icon{transform:translateY(-3px)}
 .card-s.is-active:hover{border-color:var(--acc-x,var(--acc))}
 @media (min-width:1025px){
-  .card-s:not(.is-active){padding:0;align-items:center;background:linear-gradient(180deg,#fff 0%,rgba(16,172,175,.05) 58%,rgba(16,172,175,.1) 100%)}
-  .card-s:not(.is-active) .card-s__media{height:92px;flex:0 0 92px;min-height:92px;margin:0;width:100%;border-radius:18px 18px 0 0}
-  .card-s:not(.is-active) .card-s__img{height:92px}
+  .card-s:not(.is-active){padding:0 0 16px;height:auto;min-height:0;align-self:center;align-items:stretch;justify-content:flex-start;background:linear-gradient(180deg,#fff 0%,rgba(16,172,175,.06) 62%,rgba(16,172,175,.11) 100%)}
+  .card-s:not(.is-active) .card-s__media{height:96px;flex:0 0 96px;min-height:96px;margin:0;width:100%;border-radius:18px 18px 0 0}
+  .card-s:not(.is-active) .card-s__img{height:96px}
   .card-s:not(.is-active) .card-s__icon{width:26px;height:26px;border-radius:8px;inset-inline-start:8px;bottom:8px}
   .card-s:not(.is-active) .card-s__icon svg{width:14px;height:14px}
-  .card-s:not(.is-active) h3{opacity:1;writing-mode:vertical-rl;transform:rotate(180deg);margin:auto 0;font-size:13px;font-weight:600;line-height:1.25;letter-spacing:0;color:#55687C;pointer-events:none}
-  .card-s:not(.is-active) .card-s__n{display:none}
+  .card-s:not(.is-active) h3{opacity:1;margin:14px 0 0;padding:0 7px;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:0;color:#55687C;text-align:center;pointer-events:none}
+  .card-s:not(.is-active) p,.card-s:not(.is-active) .card-s__meter,.card-s:not(.is-active) .card-s__foot,.card-s:not(.is-active) .card-s__viz,.card-s:not(.is-active) .card-s__n,.card-s:not(.is-active) .card-s__bar{display:none}
   .card-s:not(.is-active)::after{display:none}
 }
 
@@ -934,4 +934,4 @@ body{font-size:17px;line-height:1.6}
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
 </script>
 </body>
-</html>
+                          </html>
