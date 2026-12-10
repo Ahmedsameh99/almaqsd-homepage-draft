@@ -364,7 +364,7 @@ body{font-size:17px;line-height:1.6}
 .logos{background:var(--paper);border-bottom:1px solid var(--line);padding-block:22px}
 .logos__in{display:flex;align-items:center;gap:24px}
 .logos__lbl{flex:none;font-size:12px;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
-.logos__mask{position:relative;flex:1;overflow:hidden;
+.logos__mask{position:relative;flex:1;overflow:hidden;direction:ltr;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .logos__track{display:flex;gap:46px;width:max-content;direction:ltr;animation:logoScroll 40s linear infinite}
@@ -392,8 +392,10 @@ body{font-size:17px;line-height:1.6}
 .card-s:hover .card-s__img{transform:scale(1.06)}
 .card-s:hover .card-s__icon{transform:translateY(-3px)}
 .card-s.is-active:hover{border-color:var(--acc-x,var(--acc))}
-.card-s:not(.is-active) .card-s__media{display:none}
-.card-s:not(.is-active){padding:26px 24px 28px}
+@media (min-width:1025px){
+  .card-s:not(.is-active) .card-s__media{display:none}
+  .card-s:not(.is-active){padding:26px 24px 28px}
+}
 
 /* work gallery: varied rhythm */
 .gal{grid-template-columns:repeat(12,1fr);gap:16px}
@@ -924,4 +926,4 @@ body{font-size:17px;line-height:1.6}
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
 </script>
 </body>
-</html>
+             </html>
