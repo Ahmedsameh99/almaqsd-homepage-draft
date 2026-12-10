@@ -133,11 +133,11 @@ ul{margin:0;padding:0;list-style:none}
 .rail{position:relative;height:340vh}
 .rail__stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:64px}
 .rail__track{display:flex;gap:24px;will-change:transform;padding-inline:var(--pad)}
-.card-s{flex:0 0 92px;min-height:clamp(340px,38vw,420px);padding-inline:0;cursor:pointer;border-radius:var(--r);border:1px solid var(--line);background:var(--white);padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s ease,border-color .4s ease}
+.card-s{flex:0 0 92px;min-height:clamp(330px,36vw,400px);padding-inline:0;cursor:pointer;border-radius:var(--r);border:1px solid var(--line);background:var(--white);padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s ease,border-color .4s ease}
 .card-s.is-active{flex:0 0 clamp(320px,34vw,470px);padding-inline:24px}
 .card-s.is-active:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(10,17,32,.45);border-color:rgba(16,172,175,.45)}
-.card-s h3,.card-s p,.card-s__n,.card-s__meter,.card-s__foot{opacity:0;transition:opacity .4s ease .05s;pointer-events:none}
-.card-s.is-active h3,.card-s.is-active p,.card-s.is-active .card-s__n,.card-s.is-active .card-s__meter,.card-s.is-active .card-s__foot{opacity:1;pointer-events:auto}
+.card-s h3,.card-s p,.card-s__n,.card-s__meter,.card-s__foot,.card-s__viz{opacity:0;transition:opacity .4s ease .05s;pointer-events:none}
+.card-s.is-active h3,.card-s.is-active p,.card-s.is-active .card-s__n,.card-s.is-active .card-s__meter,.card-s.is-active .card-s__foot,.card-s.is-active .card-s__viz{opacity:1;pointer-events:auto}
 .card-s__n{font-size:12px;letter-spacing:.14em;color:var(--acc-soft);font-weight:600}
 .card-s h3{font-size:clamp(22px,2vw,30px)}
 .card-s p{font-size:14.5px;line-height:1.7;color:var(--mut)}
@@ -146,6 +146,9 @@ ul{margin:0;padding:0;list-style:none}
 .card-s::after{content:attr(data-n);position:absolute;inset-inline-end:12px;top:2px;font-size:104px;font-weight:700;line-height:1;color:rgba(10,17,32,.045);letter-spacing:-.04em;pointer-events:none}
 .card-s:not(.is-active)::after{inset:0;display:grid;place-items:center;font-size:52px;color:rgba(10,17,32,.13);letter-spacing:0}
 .card-s:not(.is-active):hover::after{color:rgba(16,172,175,.5)}
+.card-s__viz{height:132px;border-radius:14px;margin-top:4px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(16,172,175,.16),rgba(255,144,8,.09) 70%,rgba(10,17,32,.03))}
+.card-s__viz::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(10,17,32,.06) 0 1px,transparent 1px 16px)}
+.card-s__viz::after{content:"";position:absolute;left:18px;right:18px;bottom:18px;height:34px;background:linear-gradient(90deg,var(--acc) 0 18%,rgba(16,172,175,.45) 18% 34%,rgba(10,17,32,.14) 34% 52%,rgba(255,144,8,.5) 52% 68%,rgba(10,17,32,.14) 68% 100%);border-radius:8px;mask:linear-gradient(180deg,transparent 0 22%,#000 22%)}
 .card-s__meter{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc) 0 62%,rgba(10,17,32,.08) 62% 100%);margin-top:2px}
 .card-s__bar{position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc-2));transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
 .card-s:hover .card-s__bar{transform:scaleX(1)}
@@ -406,14 +409,14 @@ ul{margin:0;padding:0;list-style:none}
         <p class="lead" data-rev style="max-width:360px">خدمات تسويق إلكتروني مترابطة تعمل معًا لبناء حضور أقوى، وجذب عملاء أكثر، ونتائج يمكن قياسها.</p>
       </div>
       <div class="rail__track" id="railTrack">
-        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
-        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
-        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
-        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
-        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
-        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
-        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
-        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
+        <article class="card-s" data-n="01"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
+        <article class="card-s" data-n="02"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية إعلانات.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
+        <article class="card-s" data-n="03"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
+        <article class="card-s" data-n="04"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
+        <article class="card-s" data-n="05"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
+        <article class="card-s" data-n="06"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
+        <article class="card-s" data-n="07"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
+        <article class="card-s" data-n="08"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__viz"></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
       </div>
       <div class="wrap">
         <div class="rail__hint"><span>اسحب</span><div class="rail__bar"><i id="railBar"></i></div><span>08 خدمات</span></div>
@@ -697,4 +700,4 @@ ul{margin:0;padding:0;list-style:none}
 })();
 </script>
 </body>
-             </html>
+                                       </html>
