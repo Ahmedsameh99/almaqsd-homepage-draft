@@ -47,6 +47,7 @@ ul{margin:0;padding:0;list-style:none}
 .lead{font-size:clamp(15px,1.25vw,18px);line-height:1.75;color:var(--mut-d)}
 .sec--light .lead,.sec--acc .lead{color:var(--mut)}
 .it{font-weight:300;color:var(--acc)}
+.hl{background:var(--acc);color:#03222A;padding:.02em .16em .06em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline-block}
 .sec--light .it{color:var(--acc-soft)}
 .eb{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.04em;border:1px solid var(--line-d);color:#D6E4EE;background:rgba(233,242,248,.06)}
 .eb i{width:7px;height:7px;border-radius:50%;background:var(--acc-2);display:block;animation:blink 1.6s ease-in-out infinite}
@@ -97,11 +98,12 @@ ul{margin:0;padding:0;list-style:none}
 .ticker__track span{display:inline-flex;align-items:center;gap:14px;padding-inline:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);white-space:nowrap}
 .ticker__track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.hero__row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:26px;flex-wrap:wrap}
-.hero__list{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;color:var(--mut-d)}
-.hero__list b{color:var(--acc);font-weight:500;margin-inline-end:8px;font-size:12px;letter-spacing:.08em}
+.hero__row{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:28px;padding-top:26px}
+.hero__list{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#CBDCE8;justify-content:flex-start}
+.hero__list li{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--line-d);background:rgba(233,242,248,.05)}
+.hero__list b{color:var(--acc);font-weight:600;font-size:11.5px;letter-spacing:.06em}
 .rating{display:flex;align-items:center;gap:10px;font-size:14px;color:#D6E4EE}
-.rating b{font-size:26px;font-weight:600;line-height:1}
+.rating b{font-size:clamp(44px,5vw,64px);font-weight:600;line-height:.9;letter-spacing:-.02em}
 .stars{display:flex;gap:3px}
 .stars svg{width:14px;height:14px;fill:var(--acc-2)}
 /* ---------- stats / radar band ---------- */
@@ -131,8 +133,11 @@ ul{margin:0;padding:0;list-style:none}
 .rail{position:relative;height:340vh}
 .rail__stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:84px}
 .rail__track{display:flex;gap:24px;will-change:transform;padding-inline:var(--pad)}
-.card-s{flex:0 0 clamp(300px,32vw,430px);min-height:clamp(360px,42vw,460px);border-radius:var(--r);border:1px solid var(--line);background:var(--white);padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s ease,border-color .4s ease}
-.card-s:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(10,17,32,.45);border-color:rgba(16,172,175,.45)}
+.card-s{flex:0 0 92px;min-height:clamp(360px,42vw,460px);padding-inline:0;cursor:pointer;border-radius:var(--r);border:1px solid var(--line);background:var(--white);padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s ease,border-color .4s ease}
+.card-s.is-active{flex:0 0 clamp(320px,34vw,470px);padding-inline:24px}
+.card-s.is-active:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(10,17,32,.45);border-color:rgba(16,172,175,.45)}
+.card-s h3,.card-s p,.card-s__n,.card-s__meter,.card-s__foot{opacity:0;transition:opacity .4s ease .05s;pointer-events:none}
+.card-s.is-active h3,.card-s.is-active p,.card-s.is-active .card-s__n,.card-s.is-active .card-s__meter,.card-s.is-active .card-s__foot{opacity:1;pointer-events:auto}
 .card-s__n{font-size:12px;letter-spacing:.14em;color:var(--acc-soft);font-weight:600}
 .card-s h3{font-size:clamp(22px,2vw,30px)}
 .card-s p{font-size:14.5px;line-height:1.7;color:var(--mut)}
@@ -290,7 +295,7 @@ ul{margin:0;padding:0;list-style:none}
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
       <h1 class="h1" data-rev>
         <span class="mask"><span style="--d:60">شركة تسويق إلكتروني</span></span>
-        <span class="mask"><span style="--d:160"><em class="it" style="font-style:normal">في السعودية</em> تساعدك</span></span>
+        <span class="mask"><span style="--d:160"><span class="hl">في السعودية</span> تساعدك</span></span>
         <span class="mask"><span style="--d:260">على جذب عملاء أكثر</span></span>
       </h1>
       <p class="lead" data-rev>نبني لك استراتيجية تسويق رقمي متكاملة تجمع بين تحسين محركات البحث، والإعلانات المدفوعة، وصناعة المحتوى، وإدارة منصات التواصل. الهدف واضح: تحويل حضورك الرقمي إلى فرص بيع ونمو يمكن قياسه شهرًا بشهر.</p>
@@ -394,7 +399,7 @@ ul{margin:0;padding:0;list-style:none}
       <div class="wrap shead">
         <div class="shead__l">
           <p class="shead__num" data-rev>04 — خدماتنا</p>
-          <h2 class="h2" data-rev><span class="mask"><span>ثماني خدمات. خطة نمو واحدة.</span></span></h2>
+          <h2 class="h2" data-rev><span class="mask"><span>ثماني خدمات. <span class="hl">خطة نمو</span> واحدة.</span></span></h2>
         </div>
         <p class="lead" data-rev style="max-width:360px">خدمات تسويق إلكتروني مترابطة تعمل معًا لبناء حضور أقوى، وجذب عملاء أكثر، ونتائج يمكن قياسها.</p>
       </div>
@@ -475,7 +480,7 @@ ul{margin:0;padding:0;list-style:none}
     <div class="shead" style="margin-bottom:0">
       <div class="shead__l">
         <p class="shead__num" data-rev style="color:#0A3A44">07 — ماذا يتغير ومتى</p>
-        <h2 class="h2" data-rev><span class="mask"><span>النتائج لا تأتي دفعة واحدة.</span></span></h2>
+        <h2 class="h2" data-rev><span class="mask"><span>النتائج لا تأتي <span class="hl">دفعة واحدة</span>.</span></span></h2>
       </div>
       <p class="lead" data-rev style="max-width:380px;color:#0A3A44">هذا ما يبدأ بالظهور في كل مرحلة، وما يُقاس فيه.</p>
     </div>
@@ -666,8 +671,11 @@ ul{margin:0;padding:0;list-style:none}
     var max=Math.max(0, track.scrollWidth-track.parentElement.clientWidth+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')||0)*2);
     track.style.transform='translate3d('+(p*max)+'px,0,0)';
     if(railBar) railBar.style.width=(12+p*88)+'%';
+    var cards=track.children, n=cards.length, idx=Math.min(n-1,Math.floor(p*n*1.02));
+    for(var k=0;k<n;k++){cards[k].classList.toggle('is-active',k===idx);}
   }
   addEventListener('resize',rail);
+  document.querySelectorAll('.card-s').forEach(function(c){ c.addEventListener('mouseenter',function(){ document.querySelectorAll('.card-s').forEach(function(x){x.classList.remove('is-active')}); c.classList.add('is-active'); }); });
 
   /* FAQ accordion */
   document.querySelectorAll('.faq__q').forEach(function(q){
@@ -687,4 +695,4 @@ ul{margin:0;padding:0;list-style:none}
 })();
 </script>
 </body>
-             </html>
+  </html>
