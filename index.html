@@ -97,7 +97,7 @@ ul{margin:0;padding:0;list-style:none}
 .hero .lead{color:#E6EEF5;text-shadow:0 1px 3px rgba(6,12,22,.6)}
 .hero__acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .hero__note{font-size:13px;color:var(--mut-d)}
-.hero__ticker{position:relative;z-index:2;margin-top:auto;padding-top:36px}
+.hero__ticker{position:relative;z-index:3;margin-top:auto;padding-top:36px}
 .ticker{overflow:hidden;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding-block:14px}
 .ticker__track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite;direction:ltr}
 .ticker__track span{display:inline-flex;align-items:center;gap:14px;padding-inline:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);white-space:nowrap}
@@ -482,7 +482,7 @@ body{font-size:17px;line-height:1.6}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media (max-width:1099px){.hero{min-height:0;justify-content:flex-start}}
-@media (max-width:640px){.hero{padding-top:92px}}
+@media (max-width:640px){.hero{padding-top:92px}.hero__row{grid-template-columns:1fr;gap:14px}.rating{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){}
 </style>
 </head>
@@ -963,4 +963,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-  </html>
+              </html>
