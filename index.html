@@ -90,8 +90,8 @@ ul{margin:0;padding:0;list-style:none}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:40px;overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(60% 60% at 30% 0%,rgba(16,172,175,.22),transparent 70%),radial-gradient(50% 50% at 85% 10%,rgba(255,144,8,.12),transparent 70%);pointer-events:none}
 .hero::before{display:none}
-.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0;filter:saturate(.9)}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,13,.84) 0%,rgba(5,9,13,.56) 40%,rgba(5,9,13,.95) 100%),radial-gradient(70% 55% at 50% 28%,rgba(16,172,175,.18),transparent 72%)}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;z-index:0;filter:saturate(1.05) brightness(1.5)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,13,.74) 0%,rgba(5,9,13,.40) 42%,rgba(5,9,13,.93) 100%),radial-gradient(70% 55% at 50% 28%,rgba(16,172,175,.16),transparent 72%)}
 .hero__copy{max-width:1020px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;position:relative;z-index:2}
 .hero__copy::before{content:"";position:absolute;inset:-34px -5vw -26px;z-index:-1;pointer-events:none;background:radial-gradient(58% 72% at 50% 48%,rgba(6,12,22,.66),rgba(6,12,22,.38) 60%,rgba(6,12,22,0) 84%);filter:blur(4px)}
 .hero .lead{color:#E6EEF5;text-shadow:0 1px 3px rgba(6,12,22,.6)}
@@ -127,6 +127,8 @@ ul{margin:0;padding:0;list-style:none}
 @keyframes assistBar{0%{transform:scaleY(.45)}55%{transform:scaleY(1.05)}100%{transform:scaleY(1)}}
 @keyframes assistLook{0%{transform:translateY(0)}30%,72%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 @media (max-width:640px){.assist{width:64px;left:10px;bottom:10px}}
+@media (min-width:1700px){.hero__bg{transform:scale(1.14);transform-origin:100% 50%}}
+@media (max-width:640px){.hero__bg{object-position:0% 50%;filter:saturate(1.1) brightness(2.15)}.hero::after{background:linear-gradient(180deg,rgba(5,9,13,.70) 0%,rgba(5,9,13,.34) 42%,rgba(5,9,13,.92) 100%),radial-gradient(70% 55% at 50% 28%,rgba(16,172,175,.14),transparent 72%)}}
 @media (prefers-reduced-motion:reduce){
   .assist__bob,.bot-eyes,.bot-look,.bot-bar{animation:none!important}
   .assist__tilt{transform:none!important}
@@ -583,10 +585,10 @@ body{font-size:17px;line-height:1.6}
 <!-- 1 · HERO -->
 <section class="hero sec--dark">
   <div class="hero__mesh" aria-hidden="true"></div>
-  <!-- hero photo: "Modern Riyadh Skyline with Iconic Buildings" by Steven Jeffery (Pexels License: free for commercial use, attribution not required)
-     photo page: https://www.pexels.com/photo/modern-riyadh-skyline-with-iconic-buildings-31849530/
-     served as WebP from the Pexels CDN, pre-cropped: 16:9 desktop, 3:5 mobile (KAFD towers kept in frame) -->
-  <picture><source media="(max-width:640px)" type="image/webp" sizes="100vw" srcset="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=480&amp;h=800&amp;fit=crop 480w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=720&amp;h=1200&amp;fit=crop 720w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=960&amp;h=1600&amp;fit=crop 960w"><img class="hero__bg" src="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop" srcset="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop 1280w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1920&amp;h=1080&amp;fit=crop 1920w" sizes="100vw" decoding="async" width="1920" height="1080" fetchpriority="high" alt="" aria-hidden="true"></picture>
+  <!-- hero photo: "Stunning Night View of Riyadh Skyline" by abul lais (Pexels License: free for commercial use, attribution not required)
+     photo page: https://www.pexels.com/photo/stunning-night-view-of-riyadh-skyline-39470846/
+     served as WebP from the Pexels CDN, pre-cropped: 2:1 desktop so Kingdom Centre stands in clear space left of the headline, 3:5 mobile -->
+  <picture><source media="(max-width:640px)" type="image/webp" sizes="100vw" srcset="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=480&amp;h=800&amp;fit=crop 480w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=720&amp;h=1200&amp;fit=crop 720w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=960&amp;h=1600&amp;fit=crop 960w"><img class="hero__bg" src="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=640&amp;fit=crop" srcset="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=800&amp;h=400&amp;fit=crop 800w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=640&amp;fit=crop 1280w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1920&amp;h=960&amp;fit=crop 1920w" sizes="100vw" decoding="async" width="1920" height="960" fetchpriority="high" alt="" aria-hidden="true"></picture>
   <div class="wrap">
     <div class="hero__copy">
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
@@ -1390,4 +1392,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-        </html>
+          </html>
