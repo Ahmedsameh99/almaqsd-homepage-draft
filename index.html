@@ -111,8 +111,8 @@ ul{margin:0;padding:0;list-style:none}
 .rating b{font-size:clamp(44px,5vw,64px);font-weight:600;line-height:.9;letter-spacing:-.02em;color:#fff}
 /* floating assistant character (draft) */
 .assist{position:fixed;left:16px;bottom:16px;width:90px;z-index:50;pointer-events:none;
-  transition:opacity .24s ease;will-change:opacity}
-.assist.is-hidden{opacity:0}
+  transition:transform .32s ease;will-change:transform}
+.assist.is-blocked .assist__btn{pointer-events:none}
 .assist__bob{animation:assistBob 4.6s ease-in-out infinite;will-change:transform}
 .assist__tilt{transform-origin:50% 88%;will-change:transform}
 .assist__svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(4,10,20,.45))}
@@ -130,6 +130,7 @@ ul{margin:0;padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){
   .assist__bob,.bot-eyes,.bot-look,.bot-bar{animation:none!important}
   .assist__tilt{transform:none!important}
+  .assist{transition:none}
 }
 /* floating assistant: click target + chat panel (draft) */
 .assist__btn{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;line-height:0;border-radius:16px}
@@ -158,6 +159,13 @@ ul{margin:0;padding:0;list-style:none}
 .achat__chip{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;
   border:1px solid rgba(99,220,220,.32);background:rgba(16,172,175,.10);color:#CFEDEE}
 .achat__chip:hover{background:rgba(16,172,175,.2)}
+.achat__wa{display:flex;align-items:center;gap:8px;margin:0 14px 10px;padding:9px 12px;border-radius:11px;
+  background:rgba(37,211,102,.13);border:1px solid rgba(37,211,102,.38);color:#93F0B7;text-decoration:none;
+  font-size:12.5px;font-weight:600;line-height:1.2}
+.achat__wa:hover{background:rgba(37,211,102,.22)}
+.achat__wa:focus-visible{outline:2px solid rgba(37,211,102,.6);outline-offset:2px}
+.achat__wa svg{width:16px;height:16px;flex:0 0 auto}
+.achat__wanum{margin-inline-start:auto;font-weight:500;font-size:11.5px;opacity:.9;letter-spacing:.02em}
 .achat__form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(234,242,248,.10)}
 .achat__input{flex:1 1 auto;min-width:0;font:inherit;font-size:13px;padding:9px 11px;border-radius:10px;
   border:1px solid rgba(234,242,248,.16);background:rgba(234,242,248,.05);color:#EAF2F8}
@@ -576,10 +584,10 @@ body{font-size:17px;line-height:1.6}
 <!-- 1 · HERO -->
 <section class="hero sec--dark">
   <div class="hero__mesh" aria-hidden="true"></div>
-  <!-- hero photo: "Stunning Night View of Riyadh Skyline" by abul lais (Pexels License: free for commercial use, attribution not required)
-     photo page: https://www.pexels.com/photo/stunning-night-view-of-riyadh-skyline-39470846/
-     served as WebP from the Pexels CDN, pre-cropped: 16:9 desktop, 3:5 mobile (skyline kept in frame) -->
-  <picture><source media="(max-width:640px)" type="image/webp" sizes="100vw" srcset="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=480&amp;h=800&amp;fit=crop 480w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=720&amp;h=1200&amp;fit=crop 720w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=960&amp;h=1600&amp;fit=crop 960w"><img class="hero__bg" src="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop" srcset="https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop 1280w, https://images.pexels.com/photos/39470846/pexels-photo-39470846.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1920&amp;h=1080&amp;fit=crop 1920w" sizes="100vw" decoding="async" width="1920" height="1080" fetchpriority="high" alt="" aria-hidden="true"></picture>
+  <!-- hero photo: "Modern Riyadh Skyline with Iconic Buildings" by Steven Jeffery (Pexels License: free for commercial use, attribution not required)
+     photo page: https://www.pexels.com/photo/modern-riyadh-skyline-with-iconic-buildings-31849530/
+     served as WebP from the Pexels CDN, pre-cropped: 16:9 desktop, 3:5 mobile (KAFD towers kept in frame) -->
+  <picture><source media="(max-width:640px)" type="image/webp" sizes="100vw" srcset="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=480&amp;h=800&amp;fit=crop 480w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=720&amp;h=1200&amp;fit=crop 720w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=960&amp;h=1600&amp;fit=crop 960w"><img class="hero__bg" src="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop" srcset="https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1280&amp;h=720&amp;fit=crop 1280w, https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=1920&amp;h=1080&amp;fit=crop 1920w" sizes="100vw" decoding="async" width="1920" height="1080" fetchpriority="high" alt="" aria-hidden="true"></picture>
   <div class="wrap">
     <div class="hero__copy">
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
@@ -1165,29 +1173,53 @@ body{font-size:17px;line-height:1.6}
       if(!raf) raf=requestAnimationFrame(frame);
       clearTimeout(settleT);
       settleT=setTimeout(function(){ target=0; if(!raf) raf=requestAnimationFrame(frame); },180);
-      guardSoon();
     };
     window.addEventListener('scroll',onScroll,{passive:true});
   }
-  var guardT=null;
+  /* The character is always on screen. It used to fade out (opacity 0) whenever a
+     CTA, the nav or a stat block scrolled underneath it, which read as flickering
+     while scrolling. Now it steps up out of the way instead, and if it still ends
+     up over a button or the nav it drops its own clicks so nothing is blocked. */
+  var guardT=null, dodgeY=0;
+  var AVOID='.btn,.nav,.hero__strip,.stat';
+  var hitAt=function(x,y,sel){
+    var els=document.elementsFromPoint(x,y), el, a;
+    for(var j=0;j<els.length;j++){
+      el=els[j];
+      if(el===bot||bot.contains(el)) continue;
+      if(el===document.body||el===document.documentElement) break;
+      if(el.closest){ a=el.closest(sel); if(a) return a; }
+    }
+    return null;
+  };
   var guard=function(){
     var pnl=document.getElementById('achat'); if(pnl&&!pnl.hidden) return;
     var r=bot.getBoundingClientRect();
     if(!r.width) return;
-    var pts=[[r.left+r.width*0.5,r.top+r.height*0.55],[r.left+6,r.bottom-6],[r.right-6,r.top+8]];
-    var hit=false,i,j,els,el;
-    for(i=0;i<pts.length&&!hit;i++){
-      els=document.elementsFromPoint(pts[i][0],pts[i][1]);
-      for(j=0;j<els.length;j++){
-        el=els[j];
-        if(el===bot||bot.contains(el)) continue;
-        if(el===document.body||el===document.documentElement) break;
-        if(el.closest&&el.closest('.btn,.nav,.hero__strip,.stat')){ hit=true; break; }
-      }
+    var top=r.top-dodgeY, bottom=r.bottom-dodgeY;
+    var pts=[[r.left+r.width*0.5, top+r.height*0.55],[r.left+6, bottom-6],[r.right-6, top+8]];
+    var hitEl=null, i;
+    for(i=0;i<pts.length&&!hitEl;i++){ hitEl=hitAt(pts[i][0],pts[i][1],AVOID); }
+    var dy=0;
+    if(hitEl){
+      var hr=hitEl.getBoundingClientRect();
+      dy=Math.round(hr.top-10-bottom);
+      var maxUp=Math.round(window.innerHeight*0.42);
+      if(dy<-maxUp) dy=-maxUp;
+      if(dy>0) dy=0;
     }
-    bot.classList.toggle('is-hidden',hit);
+    if(dy!==dodgeY){
+      dodgeY=dy;
+      bot.style.transform = dy ? 'translateY('+dy+'px)' : '';
+    }
+    var a2=bot.getBoundingClientRect();
+    var blocked = !!(hitAt(a2.left+a2.width*0.5,a2.top+a2.height*0.55,'.btn,.nav') ||
+                     hitAt(a2.left+6,a2.bottom-6,'.btn,.nav') ||
+                     hitAt(a2.right-6,a2.top+8,'.btn,.nav'));
+    bot.classList.toggle('is-blocked',blocked);
   };
   var guardSoon=function(){ if(guardT) return; guardT=setTimeout(function(){ guardT=null; guard(); },120); };
+  window.addEventListener('scroll',guardSoon,{passive:true});
   window.addEventListener('resize',guardSoon,{passive:true});
   window.addEventListener('load',guardSoon);
   setTimeout(guard,700);
@@ -1208,6 +1240,11 @@ body{font-size:17px;line-height:1.6}
     </div>
     <div class="achat__log" id="achatLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
     <div class="achat__chips" id="achatChips"></div>
+    <a class="achat__wa" id="achatWa" href="https://wa.me/966508889596?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%B5%D8%AF." target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+      <span>تواصل على واتساب</span>
+      <span class="achat__wanum" dir="ltr">+966 50 888 9596</span>
+    </a>
     <form class="achat__form" id="achatForm" autocomplete="off">
       <input class="achat__input" id="achatInput" type="text" name="q" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك">
       <button class="achat__send" type="submit">إرسال</button>
@@ -1349,4 +1386,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-  </html>
+        </html>
