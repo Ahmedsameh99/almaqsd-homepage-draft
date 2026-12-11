@@ -109,9 +109,28 @@ ul{margin:0;padding:0;list-style:none}
 .hero__list b{color:var(--acc);font-weight:600;font-size:11.5px;letter-spacing:.06em}
 .rating{display:flex;align-items:center;gap:10px;font-size:14px;color:#D6E4EE}
 .rating b{font-size:clamp(44px,5vw,64px);font-weight:600;line-height:.9;letter-spacing:-.02em;color:#fff}
-/* hero character accent (draft) */
-.hero__bot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:0;margin-inline-end:6px}
-.hero__bot svg{display:block;height:clamp(62px,7vw,100px);width:auto;filter:drop-shadow(0 8px 16px rgba(4,10,20,.5))}
+/* floating assistant character (draft) */
+.assist{position:fixed;left:16px;bottom:16px;width:90px;z-index:50;pointer-events:none;
+  transition:opacity .24s ease;will-change:opacity}
+.assist.is-hidden{opacity:0}
+.assist__bob{animation:assistBob 4.6s ease-in-out infinite;will-change:transform}
+.assist__tilt{transform-origin:50% 88%;will-change:transform}
+.assist__svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(4,10,20,.45))}
+.bot-eyes{transform-box:fill-box;transform-origin:50% 50%}
+.bot-eyes.is-blink{animation:assistBlink .19s ease-in-out}
+.bot-look,.bot-bar{transform-box:fill-box;transform-origin:50% 50%}
+.bot-bar{transform-origin:50% 100%}
+.assist.is-cheer .bot-bar{animation:assistBar 1s cubic-bezier(.2,.85,.3,1) both}
+.assist.is-cheer .bot-look{animation:assistLook 1s ease both}
+@keyframes assistBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes assistBlink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
+@keyframes assistBar{0%{transform:scaleY(.45)}55%{transform:scaleY(1.05)}100%{transform:scaleY(1)}}
+@keyframes assistLook{0%{transform:translateY(0)}30%,72%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+@media (max-width:640px){.assist{width:64px;left:10px;bottom:10px}}
+@media (prefers-reduced-motion:reduce){
+  .assist__bob,.bot-eyes,.bot-look,.bot-bar{animation:none!important}
+  .assist__tilt{transform:none!important}
+}
 
 .stars{display:flex;gap:3px}
 .stars svg{width:14px;height:14px;fill:var(--acc-2)}
@@ -551,90 +570,6 @@ body{font-size:17px;line-height:1.6}
           <li><b>04</b>قرارات مبنية على أرقام</li>
         </ul>
         <div class="rating" data-rev>
-          <span class="hero__bot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="60 110 420 380" role="presentation" focusable="false" aria-hidden="true">
-<defs>
-  <linearGradient id="bodyG" x1="0.12" y1="0" x2="0.86" y2="1">
-    <stop offset="0" stop-color="#63DCDC"/><stop offset="0.28" stop-color="#1CB6B9"/>
-    <stop offset="0.62" stop-color="#10ACAF"/><stop offset="0.88" stop-color="#0C7E81"/>
-    <stop offset="1" stop-color="#0A5E63"/>
-  </linearGradient>
-  <linearGradient id="rimG" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#D8F7F7" stop-opacity="0.85"/>
-    <stop offset="0.35" stop-color="#BFF0F1" stop-opacity="0.25"/>
-    <stop offset="1" stop-color="#BFF0F1" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="limbG" x1="0.2" y1="0" x2="0.8" y2="1">
-    <stop offset="0" stop-color="#149EA1"/><stop offset="0.55" stop-color="#0E8C8F"/><stop offset="1" stop-color="#08474C"/>
-  </linearGradient>
-  <radialGradient id="screenG" cx="0.34" cy="0.22" r="0.95">
-    <stop offset="0" stop-color="#1B2A44"/><stop offset="0.55" stop-color="#101A2C"/><stop offset="1" stop-color="#070C16"/>
-  </radialGradient>
-  <linearGradient id="sweepG" x1="0" y1="0" x2="0.6" y2="1">
-    <stop offset="0" stop-color="#EAF6FF" stop-opacity="0.26"/>
-    <stop offset="0.55" stop-color="#EAF6FF" stop-opacity="0.05"/>
-    <stop offset="1" stop-color="#EAF6FF" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="eyeG" cx="0.42" cy="0.3" r="0.85">
-    <stop offset="0" stop-color="#D6FBFB"/><stop offset="0.45" stop-color="#6FE0E1"/><stop offset="1" stop-color="#12A3A6"/>
-  </radialGradient>
-  <linearGradient id="colG" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#FFC078"/><stop offset="0.45" stop-color="#FFA33B"/>
-    <stop offset="0.75" stop-color="#FF9008"/><stop offset="1" stop-color="#D2760A"/>
-  </linearGradient>
-  <radialGradient id="shadowG" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#0A1120" stop-opacity="0.34"/>
-    <stop offset="0.6" stop-color="#0A1120" stop-opacity="0.14"/>
-    <stop offset="1" stop-color="#0A1120" stop-opacity="0"/>
-  </radialGradient>
-  <filter id="soft" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
-  <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
-  <clipPath id="bodyClip"><rect x="133" y="211" width="214" height="178" rx="58"/></clipPath>
-  <clipPath id="colClip"><rect x="357" y="200" width="44" height="112" rx="13"/></clipPath>
-  <clipPath id="screenClip"><rect x="154" y="234" width="172" height="107" rx="29"/></clipPath>
-</defs>
-<g id="shadow" opacity="0.9"><ellipse cx="242" cy="436" rx="126" ry="20" fill="url(#shadowG)" filter="url(#soft)"/></g>
-<g id="character">
-  <rect x="178" y="383" width="50" height="46" rx="23" fill="url(#limbG)"/>
-  <rect x="252" y="383" width="50" height="46" rx="23" fill="url(#limbG)"/>
-  <path d="M186 396 A20 20 0 0 1 220 396" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.22"/>
-  <path d="M260 396 A20 20 0 0 1 294 396" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.22"/>
-  <path d="M150 309 L118 350" stroke="url(#limbG)" stroke-width="36" stroke-linecap="round" fill="none"/>
-  <path d="M317 309 L366 296" stroke="url(#limbG)" stroke-width="36" stroke-linecap="round" fill="none"/>
-  <g clip-path="url(#bodyClip)">
-    <rect x="133" y="211" width="214" height="178" fill="url(#bodyG)"/>
-    <ellipse cx="200" cy="226" rx="88" ry="32" fill="#EAF6F6" opacity="0.20" filter="url(#soft2)"/>
-    <ellipse cx="240" cy="398" rx="120" ry="40" fill="#04383D" opacity="0.55" filter="url(#soft)"/>
-    <ellipse cx="240" cy="252" rx="104" ry="34" fill="#06484D" opacity="0.35" filter="url(#soft2)"/>
-  </g>
-  <rect x="133" y="211" width="214" height="178" rx="58" fill="none" stroke="url(#rimG)" stroke-width="7" clip-path="url(#bodyClip)"/>
-  <rect x="154" y="234" width="172" height="107" rx="29" fill="url(#screenG)"/>
-  <g clip-path="url(#screenClip)">
-    <path d="M150 250 L330 234 L330 262 L150 292 Z" fill="url(#sweepG)"/>
-    <ellipse cx="178" cy="246" rx="60" ry="26" fill="#EAF6FF" opacity="0.10" filter="url(#soft2)"/>
-  </g>
-  <rect x="154" y="234" width="172" height="107" rx="29" fill="none" stroke="#1E3050" stroke-width="3" opacity="0.7" clip-path="url(#screenClip)"/>
-  <g>
-    <ellipse cx="205" cy="288" rx="26" ry="34" fill="#10ACAF" opacity="0.35" filter="url(#soft)"/>
-    <ellipse cx="279" cy="288" rx="26" ry="34" fill="#10ACAF" opacity="0.35" filter="url(#soft)"/>
-    <rect x="193" y="266" width="24" height="44" rx="12" fill="url(#eyeG)"/>
-    <rect x="267" y="266" width="24" height="44" rx="12" fill="url(#eyeG)"/>
-    <ellipse cx="200" cy="276" rx="5" ry="7" fill="#F2FEFE" opacity="0.55"/>
-    <ellipse cx="274" cy="276" rx="5" ry="7" fill="#F2FEFE" opacity="0.55"/>
-  </g>
-  <g>
-    <g clip-path="url(#colClip)">
-      <rect x="357" y="200" width="44" height="112" fill="url(#colG)"/>
-      <rect x="387" y="200" width="14" height="112" fill="#B4650A" opacity="0.34"/>
-      <rect x="357" y="200" width="44" height="12" fill="#FFD9AE" opacity="0.45"/>
-      <rect x="357" y="300" width="44" height="12" fill="#8E4E06" opacity="0.22"/>
-    </g>
-    <rect x="357" y="200" width="44" height="112" rx="13" fill="none" stroke="#B4650A" stroke-width="2" opacity="0.35"/>
-  </g>
-  <circle cx="373" cy="288" r="22" fill="url(#limbG)"/>
-  <path d="M364 274 A22 22 0 0 1 386 274" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.35"/>
-</g>
-</svg>
-</span>
           <b>30</b>
           <div>
             <span style="display:block;font-size:13px">دقيقة جلسة استشارية</span>
@@ -1049,6 +984,167 @@ body{font-size:17px;line-height:1.6}
 </script>
 <script>
 (function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
+</script>
+
+
+<!-- floating assistant character (draft) -->
+<div class="assist" id="assistBot" aria-hidden="true">
+  <div class="assist__bob">
+    <div class="assist__tilt">
+      <svg class="assist__svg" xmlns="http://www.w3.org/2000/svg" viewBox="100 190 304 272" role="presentation" focusable="false" aria-hidden="true">
+<defs>
+  <linearGradient id="bodyG" x1="0.12" y1="0" x2="0.86" y2="1">
+    <stop offset="0" stop-color="#63DCDC"/><stop offset="0.28" stop-color="#1CB6B9"/>
+    <stop offset="0.62" stop-color="#10ACAF"/><stop offset="0.88" stop-color="#0C7E81"/>
+    <stop offset="1" stop-color="#0A5E63"/>
+  </linearGradient>
+  <linearGradient id="rimG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#D8F7F7" stop-opacity="0.85"/>
+    <stop offset="0.35" stop-color="#BFF0F1" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#BFF0F1" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="limbG" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#149EA1"/><stop offset="0.55" stop-color="#0E8C8F"/><stop offset="1" stop-color="#08474C"/>
+  </linearGradient>
+  <radialGradient id="screenG" cx="0.34" cy="0.22" r="0.95">
+    <stop offset="0" stop-color="#1B2A44"/><stop offset="0.55" stop-color="#101A2C"/><stop offset="1" stop-color="#070C16"/>
+  </radialGradient>
+  <linearGradient id="sweepG" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#EAF6FF" stop-opacity="0.26"/>
+    <stop offset="0.55" stop-color="#EAF6FF" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#EAF6FF" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="eyeG" cx="0.42" cy="0.3" r="0.85">
+    <stop offset="0" stop-color="#D6FBFB"/><stop offset="0.45" stop-color="#6FE0E1"/><stop offset="1" stop-color="#12A3A6"/>
+  </radialGradient>
+  <linearGradient id="colG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFC078"/><stop offset="0.45" stop-color="#FFA33B"/>
+    <stop offset="0.75" stop-color="#FF9008"/><stop offset="1" stop-color="#D2760A"/>
+  </linearGradient>
+  <radialGradient id="shadowG" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#0A1120" stop-opacity="0.34"/>
+    <stop offset="0.6" stop-color="#0A1120" stop-opacity="0.14"/>
+    <stop offset="1" stop-color="#0A1120" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soft" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="bodyClip"><rect x="133" y="211" width="214" height="178" rx="58"/></clipPath>
+  <clipPath id="colClip"><rect x="357" y="200" width="44" height="112" rx="13"/></clipPath>
+  <clipPath id="screenClip"><rect x="154" y="234" width="172" height="107" rx="29"/></clipPath>
+</defs>
+<g id="shadow" opacity="0.9"><ellipse cx="242" cy="436" rx="126" ry="20" fill="url(#shadowG)" filter="url(#soft)"/></g>
+<g id="character">
+  <rect x="178" y="383" width="50" height="46" rx="23" fill="url(#limbG)"/>
+  <rect x="252" y="383" width="50" height="46" rx="23" fill="url(#limbG)"/>
+  <path d="M186 396 A20 20 0 0 1 220 396" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.22"/>
+  <path d="M260 396 A20 20 0 0 1 294 396" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.22"/>
+  <path d="M150 309 L118 350" stroke="url(#limbG)" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <path d="M317 309 L366 296" stroke="url(#limbG)" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <g clip-path="url(#bodyClip)">
+    <rect x="133" y="211" width="214" height="178" fill="url(#bodyG)"/>
+    <ellipse cx="200" cy="226" rx="88" ry="32" fill="#EAF6F6" opacity="0.20" filter="url(#soft2)"/>
+    <ellipse cx="240" cy="398" rx="120" ry="40" fill="#04383D" opacity="0.55" filter="url(#soft)"/>
+    <ellipse cx="240" cy="252" rx="104" ry="34" fill="#06484D" opacity="0.35" filter="url(#soft2)"/>
+  </g>
+  <rect x="133" y="211" width="214" height="178" rx="58" fill="none" stroke="url(#rimG)" stroke-width="7" clip-path="url(#bodyClip)"/>
+  <rect x="154" y="234" width="172" height="107" rx="29" fill="url(#screenG)"/>
+  <g clip-path="url(#screenClip)">
+    <path d="M150 250 L330 234 L330 262 L150 292 Z" fill="url(#sweepG)"/>
+    <ellipse cx="178" cy="246" rx="60" ry="26" fill="#EAF6FF" opacity="0.10" filter="url(#soft2)"/>
+  </g>
+  <rect x="154" y="234" width="172" height="107" rx="29" fill="none" stroke="#1E3050" stroke-width="3" opacity="0.7" clip-path="url(#screenClip)"/>
+  <g class="bot-look">
+  <g class="bot-eyes">
+    <ellipse cx="205" cy="288" rx="26" ry="34" fill="#10ACAF" opacity="0.35" filter="url(#soft)"/>
+    <ellipse cx="279" cy="288" rx="26" ry="34" fill="#10ACAF" opacity="0.35" filter="url(#soft)"/>
+    <rect x="193" y="266" width="24" height="44" rx="12" fill="url(#eyeG)"/>
+    <rect x="267" y="266" width="24" height="44" rx="12" fill="url(#eyeG)"/>
+    <ellipse cx="200" cy="276" rx="5" ry="7" fill="#F2FEFE" opacity="0.55"/>
+    <ellipse cx="274" cy="276" rx="5" ry="7" fill="#F2FEFE" opacity="0.55"/>
+  </g>
+  </g>
+  <g class="bot-bar">
+    <g clip-path="url(#colClip)">
+      <rect x="357" y="200" width="44" height="112" fill="url(#colG)"/>
+      <rect x="387" y="200" width="14" height="112" fill="#B4650A" opacity="0.34"/>
+      <rect x="357" y="200" width="44" height="12" fill="#FFD9AE" opacity="0.45"/>
+      <rect x="357" y="300" width="44" height="12" fill="#8E4E06" opacity="0.22"/>
+    </g>
+    <rect x="357" y="200" width="44" height="112" rx="13" fill="none" stroke="#B4650A" stroke-width="2" opacity="0.35"/>
+  </g>
+  <circle cx="373" cy="288" r="22" fill="url(#limbG)"/>
+  <path d="M364 274 A22 22 0 0 1 386 274" stroke="#BFF0F1" stroke-width="3" fill="none" opacity="0.35"/>
+</g>
+</svg>
+
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var bot=document.getElementById('assistBot');
+  if(!bot) return;
+  var tiltEl=bot.querySelector('.assist__tilt');
+  var eyes=bot.querySelector('.bot-eyes');
+  var booking=document.getElementById('booking');
+  if(booking && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){
+        if(es[i].isIntersecting){ bot.classList.add('is-cheer'); io.disconnect(); break; }
+      }
+    },{threshold:0.35});
+    io.observe(booking);
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!reduce.matches){
+    var blink=function(){
+      if(eyes){ eyes.classList.add('is-blink'); setTimeout(function(){ eyes.classList.remove('is-blink'); },210); }
+      var next=2400+Math.random()*4200;
+      if(Math.random()<0.18) next=850;
+      setTimeout(blink,next);
+    };
+    setTimeout(blink,1800+Math.random()*1600);
+
+    var lastY=window.pageYOffset||0, target=0, cur=0, raf=null, settleT=null;
+    var frame=function(){
+      cur+=(target-cur)*0.14;
+      if(Math.abs(target-cur)<0.06) cur=target;
+      tiltEl.style.transform='rotate('+cur.toFixed(2)+'deg)';
+      raf=(cur===target)?null:requestAnimationFrame(frame);
+    };
+    var onScroll=function(){
+      var y=window.pageYOffset||0, d=y-lastY; lastY=y;
+      var v=d/26; if(v>1)v=1; if(v<-1)v=-1;
+      target=v*7;
+      if(!raf) raf=requestAnimationFrame(frame);
+      clearTimeout(settleT);
+      settleT=setTimeout(function(){ target=0; if(!raf) raf=requestAnimationFrame(frame); },180);
+      guardSoon();
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
+  var guardT=null;
+  var guard=function(){
+    var r=bot.getBoundingClientRect();
+    if(!r.width) return;
+    var pts=[[r.left+r.width*0.5,r.top+r.height*0.55],[r.left+6,r.bottom-6],[r.right-6,r.top+8]];
+    var hit=false,i,j,els,el;
+    for(i=0;i<pts.length&&!hit;i++){
+      els=document.elementsFromPoint(pts[i][0],pts[i][1]);
+      for(j=0;j<els.length;j++){
+        el=els[j];
+        if(el===bot||bot.contains(el)) continue;
+        if(el===document.body||el===document.documentElement) break;
+        if(el.closest&&el.closest('.btn,.nav,.hero__strip,.stat')){ hit=true; break; }
+      }
+    }
+    bot.classList.toggle('is-hidden',hit);
+  };
+  var guardSoon=function(){ if(guardT) return; guardT=setTimeout(function(){ guardT=null; guard(); },120); };
+  window.addEventListener('resize',guardSoon,{passive:true});
+  window.addEventListener('load',guardSoon);
+  setTimeout(guard,700);
+})();
 </script>
 
 </body>
