@@ -131,6 +131,47 @@ ul{margin:0;padding:0;list-style:none}
   .assist__bob,.bot-eyes,.bot-look,.bot-bar{animation:none!important}
   .assist__tilt{transform:none!important}
 }
+/* floating assistant: click target + chat panel (draft) */
+.assist__btn{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;line-height:0;border-radius:16px}
+.assist__btn:focus-visible{outline:2px solid #63DCDC;outline-offset:5px}
+.achat{position:fixed;left:16px;bottom:112px;z-index:55;width:min(344px,calc(100vw - 32px));pointer-events:none}
+.achat[hidden]{display:none}
+.achat__panel{pointer-events:auto;display:flex;flex-direction:column;max-height:min(58vh,470px);
+  background:#0A1120;color:#EAF2F8;border:1px solid rgba(99,220,220,.22);border-radius:18px;
+  box-shadow:0 24px 60px rgba(3,8,16,.45);overflow:hidden;
+  transform-origin:0 100%;animation:achatIn .22s ease}
+@keyframes achatIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.achat__head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(234,242,248,.10)}
+.achat__dot{width:8px;height:8px;border-radius:50%;background:#10ACAF;box-shadow:0 0 0 4px rgba(16,172,175,.18);flex:0 0 auto}
+.achat__title{font-size:14px;font-weight:600;margin:0;line-height:1.2}
+.achat__sub{font-size:11px;color:#8FA6B8;margin:2px 0 0}
+.achat__close{margin-inline-start:auto;width:28px;height:28px;border-radius:9px;border:1px solid rgba(234,242,248,.14);
+  background:transparent;color:#CBDCE8;font-size:16px;line-height:1;cursor:pointer}
+.achat__close:hover{background:rgba(234,242,248,.08)}
+.achat__log{padding:12px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:90px}
+.achat__msg{font-size:13.5px;line-height:1.65;padding:9px 12px;border-radius:13px;max-width:92%;white-space:pre-line}
+.achat__msg--bot{background:rgba(234,242,248,.07);border:1px solid rgba(234,242,248,.09);align-self:flex-start;border-start-start-radius:5px}
+.achat__msg--user{background:#10ACAF;color:#04222A;align-self:flex-end;border-start-end-radius:5px;font-weight:500}
+.achat__cta{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:8px 12px;border-radius:10px;
+  background:#FF9008;color:#2A1400;font-size:12.5px;font-weight:600;text-decoration:none;align-self:flex-start}
+.achat__chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.achat__chip{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(99,220,220,.32);background:rgba(16,172,175,.10);color:#CFEDEE}
+.achat__chip:hover{background:rgba(16,172,175,.2)}
+.achat__form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(234,242,248,.10)}
+.achat__input{flex:1 1 auto;min-width:0;font:inherit;font-size:13px;padding:9px 11px;border-radius:10px;
+  border:1px solid rgba(234,242,248,.16);background:rgba(234,242,248,.05);color:#EAF2F8}
+.achat__input::placeholder{color:#7E93A4}
+.achat__input:focus{outline:2px solid rgba(99,220,220,.5);outline-offset:1px}
+.achat__send{font:inherit;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:10px;border:0;cursor:pointer;background:#10ACAF;color:#04222A}
+@media (max-width:640px){
+  .achat{left:10px;bottom:84px;width:calc(100vw - 20px)}
+  .achat__panel{max-height:min(62vh,430px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .achat__panel{animation:none}
+}
+
 
 .stars{display:flex;gap:3px}
 .stars svg{width:14px;height:14px;fill:var(--acc-2)}
@@ -988,7 +1029,8 @@ body{font-size:17px;line-height:1.6}
 
 
 <!-- floating assistant character (draft) -->
-<div class="assist" id="assistBot" aria-hidden="true">
+<div class="assist" id="assistBot">
+  <button class="assist__btn" id="assistBtn" type="button" aria-expanded="false" aria-controls="achat" aria-label="افتح مساعد المقصد">
   <div class="assist__bob">
     <div class="assist__tilt">
       <svg class="assist__svg" xmlns="http://www.w3.org/2000/svg" viewBox="100 190 304 272" role="presentation" focusable="false" aria-hidden="true">
@@ -1079,6 +1121,7 @@ body{font-size:17px;line-height:1.6}
 
     </div>
   </div>
+  </button>
 </div>
 <script>
 (function(){
@@ -1125,6 +1168,7 @@ body{font-size:17px;line-height:1.6}
   }
   var guardT=null;
   var guard=function(){
+    var pnl=document.getElementById('achat'); if(pnl&&!pnl.hidden) return;
     var r=bot.getBoundingClientRect();
     if(!r.width) return;
     var pts=[[r.left+r.width*0.5,r.top+r.height*0.55],[r.left+6,r.bottom-6],[r.right-6,r.top+8]];
@@ -1144,6 +1188,160 @@ body{font-size:17px;line-height:1.6}
   window.addEventListener('resize',guardSoon,{passive:true});
   window.addEventListener('load',guardSoon);
   setTimeout(guard,700);
+})();
+</script>
+
+
+<!-- assistant chat panel (draft) -->
+<div class="achat" id="achat" hidden>
+  <div class="achat__panel" role="dialog" aria-modal="false" aria-labelledby="achatTitle">
+    <div class="achat__head">
+      <span class="achat__dot" aria-hidden="true"></span>
+      <div>
+        <p class="achat__title" id="achatTitle">مساعد المقصد</p>
+        <p class="achat__sub">إجابات جاهزة من محتوى الصفحة</p>
+      </div>
+      <button class="achat__close" id="achatClose" type="button" aria-label="إغلاق المحادثة">&times;</button>
+    </div>
+    <div class="achat__log" id="achatLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
+    <div class="achat__chips" id="achatChips"></div>
+    <form class="achat__form" id="achatForm" autocomplete="off">
+      <input class="achat__input" id="achatInput" type="text" name="q" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك">
+      <button class="achat__send" type="submit">إرسال</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* Almaqsd assistant — scripted answers, built only from what this page says.
+   Interface: window.AlmaqsdAssistant.answer(text) -> {text, chips?, cta?}
+   A model-backed version can replace answer() later without touching the panel. */
+(function(){
+  var BOOK={label:'اذهب إلى نموذج التواصل', href:'#booking'};
+  var SERVICES=[
+    {k:['seo','بحث','جوجل','محركات'], n:'تحسين محركات البحث', d:'بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية الإعلانات.'},
+    {k:['إعلانات','ادز','ads','مدفوعة','ميتا','تيك توك','جوجل ادز'], n:'التسويق بالأداء', d:'حملات على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.'},
+    {k:['سوشيال','تواصل','انستقرام','منصات'], n:'إدارة منصات التواصل', d:'خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.'},
+    {k:['مؤثر','مؤثرين'], n:'حملات المؤثرين والمحتوى', d:'اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة لا مجرد عدد المشاهدات.'},
+    {k:['ليدز','عملاء محتملين','لاندنج','landing'], n:'توليد العملاء المحتملين', d:'صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى تصل الفرصة كاملة لا مجرد رقم.'},
+    {k:['متجر','متاجر','ecommerce','تحويل'], n:'نمو المتاجر الإلكترونية', d:'تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.'},
+    {k:['موقع','مواقع','تطوير','ux','واجهة'], n:'تطوير المواقع وتجربة المستخدم', d:'موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.'},
+    {k:['هوية','شعار','لوجو','براند'], n:'الهوية البصرية', d:'اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.'}
+  ];
+  var CHIPS=['إيه الخدمات؟','إزاي أحجز جلسة؟','الأسعار إزاي؟','إيه النتائج اللي أتوقعها؟'];
+
+  function has(t,words){ for(var i=0;i<words.length;i++){ if(t.indexOf(words[i])>-1) return true; } return false; }
+
+  var AlmaqsdAssistant={
+    answer: async function(raw){
+      var t=(raw||'').toLowerCase();
+      if(!t.trim()) return {text:'اكتب سؤالك وأنا أجاوب من محتوى الصفحة.', chips:CHIPS};
+      if(has(t,['السلام','مرحبا','أهلا','اهلا','هاي','hello','hi'])) return {
+        text:'أهلًا. أنا مساعد المقصد. أقدر أشرح الخدمات، وأوضّح إزاي تبدأ، وأوصلك بنموذج التواصل. اللي مش موجود في الصفحة هيتحوّل للفريق.',
+        chips:CHIPS};
+      if(has(t,['سعر','أسعار','اسعار','تكلفة','بكام','ميزانية','price','cost'])) return {
+        text:'الأسعار مش منشورة على الصفحة، ومش هخترع رقم. التكلفة بتتحدد بعد ما نفهم النشاط والهدف والنطاق، وده بيتناقش في جلسة ٣٠ دقيقة مجانية وبدون التزام، وتخرج منها بخطة أولية مكتوبة.',
+        cta:BOOK, chips:['إزاي أحجز جلسة؟','إيه الخدمات؟']};
+      if(has(t,['احجز','حجز','موعد','جلسة','استشارة','اتكلم','كلمني'])) return {
+        text:'الحجز من قسم التواصل في آخر الصفحة: أربع حقول بس، والفريق يرد عليك لتحديد موعد الجلسة. الجلسة ٣٠ دقيقة، مراجعة سريعة لحضورك الرقمي، وخطة أولية مكتوبة، بلا التزام.',
+        cta:{label:'اذهب إلى قسم التواصل', href:'#booking'}, chips:['إيه الخدمات؟','الأسعار إزاي؟']};
+      if(has(t,['نتائج','متى','مدة','وقت','timeline','قد إيه'])) return {
+        text:'الصفحة بتحكي النتائج على مراحل: أول ٣٠ يوم ضبط الأساس وتتبع التحويلات، وحوالي ٩٠ يوم أول قراءة حقيقية لتكلفة العميل وأفضل قناة، وبعد ٦ أشهر يبدأ التراكم، وسنة تكون الزيارات العضوية أصل. مفيش وعد برقم محدد قبل ما نشوف وضعك.',
+        chips:['إزاي أحجز جلسة؟','الأسعار إزاي؟']};
+      if(has(t,['عملاء','أمثلة','دراسات','case','شغل سابق','بورتفوليو'])) return {
+        text:'الصفحة دي نسخة مسودة، وأرقام دراسات الحالة وأسماء العملاء لسه مش منشورة عليها. مش هذكر أسماء أو أرقام من عندي. الفريق يقدر يشارك نماذج وأرقام موثقة في الجلسة.',
+        cta:BOOK, chips:['إيه الخدمات؟']};
+      if(has(t,['مين انتو','عن الشركة','من نحن','مين المقصد'])) return {
+        text:'المقصد وكالة تسويق إلكتروني في السعودية. الشغل مبني على منظومة واحدة: فهم النشاط والجمهور، رسالة واضحة، بعدها حملات ومحتوى وتجربة رقمية، مع قياس شهري ومسؤولية تحريرية على كل محتوى يُنشر باسمك.',
+        chips:CHIPS};
+      if(has(t,['تواصل','واتساب','ايميل','إيميل','رقم','اتصل'])) return {
+        text:'قناة التواصل على الصفحة هي نموذج قسم التواصل في آخر الصفحة، والفريق يرد عليك عبر واتساب لتحديد الموعد. مفيش رقم أو بريد مباشر منشور على الصفحة، فمش هديك واحد من عندي.',
+        cta:BOOK, chips:['إزاي أحجز جلسة؟']};
+      for(var i=0;i<SERVICES.length;i++){
+        if(has(t,SERVICES[i].k)) return {text:SERVICES[i].n+':\n'+SERVICES[i].d, chips:['إيه الخدمات كلها؟','إزاي أحجز جلسة؟']};
+      }
+      if(has(t,['خدمات','خدمة','بتعملوا ايه','بتقدموا','services'])) return {
+        text:'الخدمات الثمانية على الصفحة:\n١. التسويق بالأداء (Google وMeta وTikTok)\n٢. تحسين محركات البحث\n٣. إدارة منصات التواصل\n٤. حملات المؤثرين والمحتوى\n٥. توليد العملاء المحتملين\n٦. نمو المتاجر الإلكترونية\n٧. تطوير المواقع وتجربة المستخدم\n٨. الهوية البصرية\n\nتحب أشرح واحدة منهم؟',
+        chips:['تحسين محركات البحث','التسويق بالأداء','إزاي أحجز جلسة؟']};
+      return {
+        text:'السؤال ده خارج اللي عندي على الصفحة، ومش هخمّن. هيتحوّل للفريق، وأسرع طريقة إنك تكتبه في نموذج التواصل في آخر الصفحة.',
+        cta:BOOK, chips:['إيه الخدمات؟','إزاي أحجز جلسة؟']};
+    }
+  };
+  window.AlmaqsdAssistant=AlmaqsdAssistant;
+
+  /* ---- panel behaviour ---- */
+  var panel=document.getElementById('achat');
+  var btn=document.getElementById('assistBtn');
+  var closeBtn=document.getElementById('achatClose');
+  var log=document.getElementById('achatLog');
+  var chipsEl=document.getElementById('achatChips');
+  var form=document.getElementById('achatForm');
+  var input=document.getElementById('achatInput');
+  if(!panel||!btn||!log) return;
+  var started=false, busy=false;
+
+  function addMsg(text,who){
+    var d=document.createElement('div');
+    d.className='achat__msg achat__msg--'+(who==='user'?'user':'bot');
+    d.textContent=text;
+    log.appendChild(d);
+    log.scrollTop=log.scrollHeight;
+    return d;
+  }
+  function addCta(cta){
+    if(!cta) return;
+    var a=document.createElement('a');
+    a.className='achat__cta'; a.href=cta.href; a.textContent=cta.label;
+    a.addEventListener('click',function(){ closePanel(false); });
+    log.appendChild(a);
+    log.scrollTop=log.scrollHeight;
+  }
+  function setChips(chips){
+    chipsEl.innerHTML='';
+    (chips||[]).forEach(function(c){
+      var b=document.createElement('button');
+      b.type='button'; b.className='achat__chip'; b.textContent=c;
+      b.addEventListener('click',function(){ send(c); });
+      chipsEl.appendChild(b);
+    });
+  }
+  async function send(text){
+    if(busy||!text.trim()) return;
+    busy=true;
+    addMsg(text,'user');
+    input.value='';
+    var reply=await AlmaqsdAssistant.answer(text);
+    addMsg(reply.text,'bot');
+    addCta(reply.cta);
+    setChips(reply.chips);
+    requestAnimationFrame(function(){ log.scrollTop=log.scrollHeight; });
+    setTimeout(function(){ log.scrollTop=log.scrollHeight; },60);
+    busy=false;
+  }
+  function openPanel(){
+    panel.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    if(!started){
+      started=true;
+      addMsg('أهلًا. أنا مساعد المقصد. أقدر أشرح الخدمات، وأوضّح إزاي تبدأ، وأوصلك بنموذج التواصل. اللي مش موجود في الصفحة هيتحوّل للفريق.','bot');
+      setChips(CHIPS);
+    }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ input.focus(); }
+    else { setTimeout(function(){ input.focus(); },60); }
+  }
+  function closePanel(refocus){
+    if(panel.hidden) return;
+    panel.hidden=true;
+    btn.setAttribute('aria-expanded','false');
+    if(refocus!==false) btn.focus();
+  }
+  btn.addEventListener('click',function(){ panel.hidden?openPanel():closePanel(); });
+  closeBtn.addEventListener('click',function(){ closePanel(); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); send(input.value); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!panel.hidden){ closePanel(); }
+  });
 })();
 </script>
 
