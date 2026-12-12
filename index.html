@@ -257,10 +257,20 @@ ul{margin:0;padding:0;list-style:none}
 .step p{font-size:14px;color:var(--mut);line-height:1.7}
 /* ---------- stats band (accent) ---------- */
 .acc-band{border-radius:var(--r-lg) var(--r-lg) 0 0;padding-block:clamp(56px,6vw,96px)}
-.acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:34px}
-.acc-cell{border-top:1px solid rgba(4,34,42,.25);padding-top:16px}
-.acc-cell b{display:block;font-size:clamp(34px,4vw,56px);font-weight:600;line-height:.95;letter-spacing:-.02em}
-.acc-cell span{display:block;margin-top:10px;font-size:13.5px;line-height:1.5;color:#08323B}
+.acc-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);margin-top:clamp(34px,3.6vw,52px);padding-top:26px}
+.acc-track::before{content:"";position:absolute;top:9px;inset-inline:14px;height:2px;border-radius:2px;background:linear-gradient(to left,rgba(4,34,42,.08),rgba(4,34,42,.5))}
+.acc-cell{position:relative;background:rgba(255,255,255,.42);border:1px solid rgba(4,34,42,.13);border-radius:20px;padding:22px 20px 24px;box-shadow:0 20px 44px -38px rgba(4,34,42,.75)}
+.acc-cell::before{content:"";position:absolute;top:-26px;inset-inline-start:20px;width:14px;height:14px;border-radius:50%;background:#04222A;box-shadow:0 0 0 5px rgba(255,255,255,.45)}
+.acc-cell::after{content:"";position:absolute;inset-inline-start:20px;top:-12px;width:2px;height:12px;background:rgba(4,34,42,.35)}
+.acc-track .acc-cell b{display:block;font-size:clamp(32px,3.6vw,50px);font-weight:600;line-height:1;letter-spacing:-.02em;color:#04222A}
+.acc-track .acc-cell span{display:block;margin-top:12px;font-size:13.5px;line-height:1.6;color:#08323B}
+@media (max-width:1024px){.acc-track{grid-template-columns:repeat(2,1fr)}.acc-track::before{display:none}.acc-cell::before{top:-24px}.acc-cell::after{display:none}}
+@media (max-width:640px){
+  .acc-track{grid-template-columns:1fr;gap:12px;padding-top:0;padding-inline-start:24px}
+  .acc-track::before{display:block;top:8px;bottom:8px;inset-inline:auto;inset-inline-start:7px;width:2px;height:auto;background:linear-gradient(180deg,rgba(4,34,42,.45),rgba(4,34,42,.08))}
+  .acc-cell{padding:18px 16px 20px}
+  .acc-cell::before{top:24px;inset-inline-start:-24px;box-shadow:0 0 0 4px rgba(255,255,255,.5)}
+}
 /* ---------- gallery ---------- */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .gal a{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0B1118;min-height:230px;display:flex;align-items:flex-end;padding:20px;transition:transform .35s var(--ease),box-shadow .35s ease}
@@ -841,7 +851,7 @@ body{font-size:17px;line-height:1.6}
       </div>
       <p class="lead" data-rev style="max-width:380px;color:#0A3A44">هذا اللي يبدأ يظهر في كل مرحلة، واللي ينقاس فيها.</p>
     </div>
-    <div class="acc-grid">
+    <div class="acc-track">
       <div class="acc-cell" data-rev><b>30</b><span>يومًا — ضبط الأساس: تتبع التحويلات، وقياس كل قناة، وتشخيص الموقع تقنيًا.</span></div>
       <div class="acc-cell" data-rev><b>90</b><span>يومًا — أول قراءة حقيقية: تكلفة العميل، وأفضل قناة، وأضعف نقطة في المسار.</span></div>
       <div class="acc-cell" data-rev><b>6</b><span>أشهر — تراكم: محتوى يبدأ في الترتيب، وحملات تستقر على تكلفة معروفة.</span></div>
