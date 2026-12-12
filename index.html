@@ -109,6 +109,7 @@ ul{margin:0;padding:0;list-style:none}
 .hero__copy{max-width:1020px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;position:relative;z-index:2}
 .hero__copy::before{content:"";position:absolute;inset:-34px -5vw -26px;z-index:-1;pointer-events:none;background:radial-gradient(58% 72% at 50% 48%,rgba(6,12,22,.66),rgba(6,12,22,.38) 60%,rgba(6,12,22,0) 84%);filter:blur(4px)}
 .hero .lead{color:#E6EEF5;text-shadow:0 1px 3px rgba(6,12,22,.6)}
+.hero__sub{margin-top:-12px;font-size:clamp(14px,1.15vw,17px);font-weight:500;letter-spacing:.01em;color:#D6E4EE;text-shadow:0 1px 3px rgba(6,12,22,.65)}
 .hero__acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .hero__note{font-size:13px;color:var(--mut-d)}
 .hero__ticker{position:relative;z-index:3;margin-top:auto;padding-top:36px}
@@ -647,10 +648,11 @@ body{font-size:17px;line-height:1.6}
     <div class="hero__copy">
       <p class="eb" data-rev><i></i> جلسة استشارية مجانية · 30 دقيقة</p>
       <h1 class="h1" data-rev>
-        <span class="mask"><span style="--d:60">شركة تسويق إلكتروني</span></span>
-        <span class="mask"><span style="--d:160"><span class="hl">في السعودية</span> تساعدك</span></span>
-        <span class="mask"><span style="--d:260">تجذب عملاء أكثر</span></span>
+        <span class="mask"><span style="--d:60">ما نبيعك حملات،</span></span>
+        <span class="mask"><span style="--d:160">نبيعك <span class="hl">رقم يزيد</span></span></span>
+        <span class="mask"><span style="--d:260">كل شهر.</span></span>
       </h1>
+      <p class="hero__sub" data-rev>شركة تسويق إلكتروني في السعودية، من 2021.</p>
       <p class="lead" data-rev>نبني لك استراتيجية تسويق رقمي متكاملة تجمع بين تحسين محركات البحث، والإعلانات المدفوعة، وصناعة المحتوى، وإدارة منصات التواصل. الهدف واضح: نحوّل حضورك الرقمي إلى فرص بيع ونمو تقيسه شهرًا بشهر.</p>
       <div class="hero__acts" data-rev>
         <a class="btn btn--solid" href="#booking">احجز جلسة استشارية مجانية
@@ -1475,4 +1477,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-  </html>
+     </html>
