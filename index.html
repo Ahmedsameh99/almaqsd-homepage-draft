@@ -187,10 +187,15 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- stats / radar band ---------- */
 .band{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
 .band__head{display:flex;flex-direction:column;gap:20px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
-.stat{border-top:1px solid var(--line);padding-top:14px}
-.stat b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1}
-.stat span{display:block;margin-top:8px;font-size:13px;line-height:1.5;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.stat{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:22px 18px 20px;background:linear-gradient(180deg,#fff 0%,rgba(16,172,175,.055) 100%);box-shadow:0 20px 44px -40px rgba(10,17,32,.55)}
+.stat::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--acc)}
+.stat:nth-child(2n){background:linear-gradient(180deg,#fff 0%,rgba(255,144,8,.07) 100%)}
+.stat:nth-child(2n)::before{background:var(--acc-2)}
+.stat b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.stat span{display:block;margin-top:10px;font-size:13px;line-height:1.55;color:var(--mut)}
+.stat span::before{content:"";display:block;width:22px;height:2px;border-radius:2px;margin-bottom:10px;background:var(--acc);opacity:.6}
+.stat:nth-child(2n) span::before{background:var(--acc-2)}
 .radar{position:relative;aspect-ratio:1/1;border-radius:50%;border:1px solid var(--line);background:
   radial-gradient(circle at 50% 50%,rgba(16,172,175,.10),transparent 62%);
   display:grid;place-items:center;overflow:hidden}
@@ -1425,4 +1430,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-            </html>
+       </html>
