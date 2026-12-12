@@ -666,6 +666,31 @@ body{font-size:17px;line-height:1.6}
 
 .hero__pts{margin:0;text-align:center;font-size:13px;color:#CBDCE8;letter-spacing:.01em}
 .hero__focus{margin-top:14px;font-size:13px;color:#CBDCE8}
+
+/* ---------- case studies (hidden by default) ---------- */
+#case-studies[hidden]{display:none!important}
+.cs{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,34px);background:var(--white);display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.cs__top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cs__sector{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.cs__badge{display:none;align-items:center;font-size:11.5px;font-weight:600;color:#0b6b5f;background:rgba(16,172,175,.14);border:1px solid rgba(16,172,175,.45);border-radius:999px;padding:6px 12px}
+.cs[data-approved="true"] .cs__badge{display:inline-flex}
+.cs__title{font-size:clamp(18px,2.2vw,26px);font-weight:600;line-height:1.5}
+.cs__grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cs__h{font-size:12px;letter-spacing:.12em;color:var(--mut);font-weight:600;margin-bottom:8px}
+.cs__block p{font-size:14px;line-height:1.8;color:var(--mut)}
+.cs__list{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.7;color:var(--mut);padding-inline-start:18px;list-style:disc}
+.cs__metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cs__metric{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.cs__m-label{font-size:11.5px;color:var(--mut)}
+.cs__m-num{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.cs__m-num i{font-style:normal;color:var(--acc)}
+.cs__m-after{color:var(--acc)}
+.cs__m-src{font-size:11px;color:var(--mut);opacity:.85}
+.cs__quote{display:none;margin:0;border-inline-start:3px solid var(--acc);padding-inline-start:14px}
+.cs[data-approved="true"] .cs__quote{display:block}
+.cs__quote p{font-size:15px;line-height:1.8;color:var(--ink)}
+.cs__quote cite{display:block;margin-top:6px;font-size:12px;font-style:normal;color:var(--mut)}
+@media(max-width:760px){.cs__grid{grid-template-columns:1fr}.cs__metrics{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "متى تظهر النتائج، ولماذا الحد الأدنى 3 أشهر؟", "acceptedAnswer": {"@type": "Answer", "text": "الإعلانات المدفوعة تعطي إشارة أولى خلال أسابيع، أما SEO فيحتاج من 3 إلى 6 أشهر ليبدأ أثره في الترتيب. ولهذا أقل مدة التزام نبدأ بها 3 أشهر، لأن القنوات تحتاج وقتًا لجمع بيانات كافية قبل أن نحكم على الأرقام."}}, {"@type": "Question", "name": "ماذا لو لم تتحقق المؤشرات المتفق عليها؟", "acceptedAnswer": {"@type": "Answer", "text": "نراجع الأرقام معك شهريًا، ونعدّل الخطة أو نوقف الصرف على القناة الضعيفة."}}, {"@type": "Question", "name": "من يملك المحتوى والحسابات؟", "acceptedAnswer": {"@type": "Answer", "text": "أنت. نعمل على حساباتك الإعلانية وأصولك، وتبقى البيانات والحملات والمحتوى ملكك في أي وقت، ويمكنك استلام كل شيء متى طلبت."}}, {"@type": "Question", "name": "هل أحتاج ميزانية إعلانية كبيرة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. نبدأ بقناة أو قناتين حسب ميزانيتك، بدل تشتيتها على كل المنصات."}}, {"@type": "Question", "name": "كم تكلفة شركة تسويق إلكتروني في السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "التكلفة عندنا على نموذجين منفصلين: تكلفة إدارة شهرية، وميزانية إعلانية تُدفع للمنصات ولا تمر عبرنا. تكلفة الإدارة تبدأ من حد أدنى شهري وتزيد حسب القنوات وحجم العمل، والمبلغ المحدد لنشاطك يظهر في جلسة الاستشارة."}}, {"@type": "Question", "name": "هل تعملون مع نشاط صغير؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، بشرط أن يكون هناك ما يُقاس. نبدأ بقناة أو قناتين بدل تشتيت الميزانية على كل المنصات."}}, {"@type": "Question", "name": "كيف يتم التواصل والمتابعة؟", "acceptedAnswer": {"@type": "Answer", "text": "عبر واتساب في الأساس، مع تقرير شهري مكتوب ومراجعة أرقام دورية."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "المقصد", "url": "https://almaqsd.sa", "description": "المقصد وكالة تسويق إلكتروني في السعودية: استراتيجية، SEO، إعلانات مدفوعة، ومحتوى يبني حضورًا رقميًا ويجذب عملاء تقيسهم شهرًا بشهر."}</script>
@@ -943,6 +968,65 @@ body{font-size:17px;line-height:1.6}
       </div>
       <p class="note" data-rev style="color:var(--mut-d)">ندرج دراسات الحالة الموثقة هنا فور موافقة العملاء على النشر.</p>
     </div>
+  </div>
+</section>
+<!-- فعّل هذا القسم عند توفر دراسة حالة موثقة وموافقة العميل -->
+<section class="sec sec--light" id="case-studies" hidden>
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev>دراسات الحالة</p>
+        <h2 class="h2" data-rev><span class="mask"><span>نتائج حقيقية، بأرقام موثقة</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:380px">كل بطاقة هنا تُنشر بعد موافقة العميل، وكل رقم فيها مرتبط بأداة قياس وفترة محددة.</p>
+    </div>
+
+    <!-- كرّر هذه البطاقة لكل دراسة حالة: انسخ article كامل وغيّر الحقول -->
+    <article class="cs" data-approved="false" data-rev>
+      <div class="cs__top">
+        <span class="cs__sector">[بانتظار البيانات: مثال "عيادة · SEO محلي"]</span>
+        <span class="cs__badge">منشور بموافقة العميل</span>
+      </div>
+      <h3 class="cs__title">[بانتظار البيانات: عنوان دراسة الحالة]</h3>
+      <div class="cs__grid">
+        <div class="cs__block">
+          <h4 class="cs__h">التحدي</h4>
+          <p>[بانتظار البيانات: التحدي في جملتين]</p>
+        </div>
+        <div class="cs__block">
+          <h4 class="cs__h">ما فعلناه</h4>
+          <ul class="cs__list">
+            <li>[بانتظار البيانات: الخطوة الأولى]</li>
+            <li>[بانتظار البيانات: الخطوة الثانية]</li>
+            <li>[بانتظار البيانات: الخطوة الثالثة]</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h4 class="cs__h">النتائج</h4>
+        <div class="cs__metrics">
+        <div class="cs__metric">
+          <span class="cs__m-label">[بانتظار البيانات: اسم المؤشر 1]</span>
+          <span class="cs__m-num"><b>[بانتظار البيانات: قبل]</b><i>←</i><b class="cs__m-after">[بانتظار البيانات: بعد]</b></span>
+          <span class="cs__m-src">المصدر: [بانتظار البيانات: أداة القياس] · الفترة: [بانتظار البيانات: من – إلى]</span>
+        </div>
+        <div class="cs__metric">
+          <span class="cs__m-label">[بانتظار البيانات: اسم المؤشر 2]</span>
+          <span class="cs__m-num"><b>[بانتظار البيانات: قبل]</b><i>←</i><b class="cs__m-after">[بانتظار البيانات: بعد]</b></span>
+          <span class="cs__m-src">المصدر: [بانتظار البيانات: أداة القياس] · الفترة: [بانتظار البيانات: من – إلى]</span>
+        </div>
+        <div class="cs__metric">
+          <span class="cs__m-label">[بانتظار البيانات: اسم المؤشر 3]</span>
+          <span class="cs__m-num"><b>[بانتظار البيانات: قبل]</b><i>←</i><b class="cs__m-after">[بانتظار البيانات: بعد]</b></span>
+          <span class="cs__m-src">المصدر: [بانتظار البيانات: أداة القياس] · الفترة: [بانتظار البيانات: من – إلى]</span>
+        </div>
+        </div>
+      </div>
+      <blockquote class="cs__quote">
+        <p>[بانتظار البيانات: اقتباس العميل]</p>
+        <cite>[بانتظار البيانات: اسم صاحب الاقتباس وصفته]</cite>
+      </blockquote>
+    </article>
   </div>
 </section>
 <section class="sec sec--light" id="work">
