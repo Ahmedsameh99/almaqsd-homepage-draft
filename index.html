@@ -331,6 +331,11 @@ ul{margin:0;padding:0;list-style:none}
 .ftr__wa svg{width:15px;height:15px;display:block}
 @media (max-width:1024px){.ftr__top{grid-template-columns:1fr 1fr 1fr}.ftr__brand{grid-column:1/-1}}
 @media (max-width:640px){.ftr__top{grid-template-columns:1fr 1fr;gap:24px 16px}.ftr__brand{grid-column:1/-1}.ftr__brand p{max-width:none}}
+/* numbered list */
+.numlist{display:grid;gap:14px}
+.numlist li{display:flex;gap:14px;align-items:flex-start}
+.numli{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#04222A;background:linear-gradient(155deg,rgba(16,172,175,.95),rgba(14,140,143,.8));box-shadow:0 10px 20px -14px rgba(16,172,175,.95),inset 0 1px 0 rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+.numli__t{font-size:14.5px;color:var(--mut);line-height:1.6;padding-top:5px}
 /* ---------- misc ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
 .split--faq{grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px)}
@@ -728,11 +733,11 @@ body{font-size:17px;line-height:1.6}
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
       <p class="lead" data-rev>في المقصد نتعامل مع التسويق الإلكتروني كمنظومة واحدة تبدأ بفهم نشاطك، وتحديد جمهورك، وبناء رسالة واضحة، ثم نحوّلها إلى حملات ومحتوى وتجارب رقمية. نشتغل معك كفريق واحد، ونربط بين الاستراتيجية والتنفيذ والقياس.</p>
-      <ul style="display:grid;gap:12px">
-        <li data-rev style="display:flex;gap:10px"><span style="color:var(--acc-soft);font-weight:600">01</span><span style="font-size:14.5px;color:var(--mut)">فريق متخصص لكل قناة، مو شخص واحد يعمل كل شيء.</span></li>
-        <li data-rev style="display:flex;gap:10px"><span style="color:var(--acc-soft);font-weight:600">02</span><span style="font-size:14.5px;color:var(--mut)">تقارير شهرية بأرقام واضحة، مو انطباعات.</span></li>
-        <li data-rev style="display:flex;gap:10px"><span style="color:var(--acc-soft);font-weight:600">03</span><span style="font-size:14.5px;color:var(--mut)">مسؤولية تحريرية على كل محتوى يُنشر باسم نشاطك.</span></li>
-        <li data-rev style="display:flex;gap:10px"><span style="color:var(--acc-soft);font-weight:600">04</span><span style="font-size:14.5px;color:var(--mut)">التزام أدنى 3 أشهر، لأن النتائج تحتاج وقت قبل ما تنقاس.</span></li>
+      <ul class="numlist">
+        <li data-rev><span class="numli">01</span><span class="numli__t">فريق متخصص لكل قناة، مو شخص واحد يعمل كل شيء.</span></li>
+        <li data-rev><span class="numli">02</span><span class="numli__t">تقارير شهرية بأرقام واضحة، مو انطباعات.</span></li>
+        <li data-rev><span class="numli">03</span><span class="numli__t">مسؤولية تحريرية على كل محتوى يُنشر باسم نشاطك.</span></li>
+        <li data-rev><span class="numli">04</span><span class="numli__t">التزام أدنى 3 أشهر، لأن النتائج تحتاج وقت قبل ما تنقاس.</span></li>
       </ul>
       <a class="btn btn--dark" href="#method" data-rev style="width:max-content;margin-top:6px">اكتشف المنهجية بالكامل
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -1408,4 +1413,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-        </html>
+  </html>
