@@ -613,7 +613,62 @@ body{font-size:17px;line-height:1.6}
 @media (max-width:1099px){.hero{min-height:0;justify-content:flex-start}}
 @media (max-width:640px){.hero{padding-top:92px}.hero__row{grid-template-columns:1fr;gap:14px}.rating{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){}
+
+/* ===== additions: brief sections, comparison table, calculator ===== */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+@media(max-width:980px){.g3{grid-template-columns:1fr}}
+.cardx{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.cardx h3{font-size:16px;font-weight:600;color:var(--ink);line-height:1.5}
+.cardx p{font-size:14px;line-height:1.75;color:var(--mut)}
+.cardx__n{font-size:11.5px;font-weight:600;color:var(--acc);letter-spacing:.1em}
+.sec--dark .cardx{border-color:rgba(233,242,248,.16);background:rgba(233,242,248,.05)}
+.sec--dark .cardx h3{color:#fff}
+.sec--dark .cardx p{color:var(--mut-d)}
+.team__av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#0E8C8F;background:rgba(16,172,175,.12);border:1px solid rgba(16,172,175,.35);margin-bottom:6px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.cmp th,.cmp td{padding:14px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:13px;color:var(--mut);font-weight:600}
+.cmp thead th:nth-child(2){color:var(--acc)}
+.cmp tbody th{font-weight:600;color:var(--ink);font-size:13.5px;width:22%}
+.cmp td{color:var(--mut);line-height:1.7}
+.rpt{border:1px solid rgba(233,242,248,.16);border-radius:var(--r);padding:22px;background:rgba(233,242,248,.04);margin-top:26px}
+.rpt__badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#FFC078;background:rgba(255,144,8,.14);border:1px solid rgba(255,144,8,.35);border-radius:999px;padding:6px 14px}
+.rpt__v{font-size:20px;font-weight:600;color:#fff;display:block;margin-top:4px}
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.calc__form{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff}
+.calc__form label{display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--mut)}
+.calc__form input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+.calc__form input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.calc__out{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(180deg,#fff,rgba(16,172,175,.06))}
+.calc__k b{font-size:22px;font-weight:600;color:var(--ink);display:block}
+.calc__k span{font-size:12px;color:var(--mut)}
+.calc__err{grid-column:1/-1;font-size:13px;color:#B4231F;margin:0;min-height:18px}
+.book__after{margin-top:18px;border-top:1px solid var(--line-d);padding-top:16px}
+.book__after h3{font-size:14px;color:#fff;margin-bottom:8px}
+.book__after ol{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:13px;color:var(--mut-d)}
+.book__msg{font-size:13px;color:#FFC078;margin-top:8px}
+.ftr__entity{margin-top:26px;border-top:1px solid rgba(233,242,248,.14);padding-top:18px}
+.ftr__entity h4{font-size:12.5px;color:var(--mut-d);margin-bottom:10px;font-weight:600}
+.ftr__entity ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;list-style:none;margin:0;padding:0}
+.ftr__entity li{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.ftr__entity span{color:var(--mut-d)}
+.ftr__entity b{color:#fff;font-weight:500}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.calc__form{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+  .cmp tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 14px}
+  .cmp tbody th,.cmp td{border:0;padding:7px 0}
+  .cmp td::before{content:attr(data-k) " · ";color:var(--mut);font-size:12px}
+}
+
+.hero__pts{margin:0;text-align:center;font-size:13px;color:#CBDCE8;letter-spacing:.01em}
+.hero__focus{margin-top:14px;font-size:13px;color:#CBDCE8}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تكلفة شركة تسويق إلكتروني في السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "التكلفة عندنا على نموذجين منفصلين: تكلفة إدارة شهرية، وميزانية إعلانية تُدفع للمنصات ولا تمر عبرنا. تكلفة الإدارة تبدأ من حد أدنى شهري، وتزيد حسب القنوات وحجم العمل. المبلغ المحدد لنشاطك يظهر في جلسة الاستشارة."}}, {"@type": "Question", "name": "متى تظهر النتائج؟", "acceptedAnswer": {"@type": "Answer", "text": "الإعلانات المدفوعة تعطي إشارة أولى خلال أسابيع، أما SEO فيحتاج من 3 إلى 6 أشهر ليبدأ الأثر في الترتيب. لذلك أقل مدة التزام نبدأ بها 3 أشهر."}}, {"@type": "Question", "name": "هل تعملون مع نشاط صغير؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، بشرط يكون فيه شي ينقاس. نبدأ بقناة أو قناتين بدل تشتيت الميزانية على كل المنصات."}}, {"@type": "Question", "name": "من يملك الحسابات الإعلانية؟", "acceptedAnswer": {"@type": "Answer", "text": "أنت. نشتغل على حساباتك، وتبقى البيانات والحملات ملكك في أي وقت."}}, {"@type": "Question", "name": "كيف يتم التواصل والمتابعة؟", "acceptedAnswer": {"@type": "Answer", "text": "عبر واتساب في الأساس، مع تقرير شهري مكتوب ومراجعة أرقام دورية."}}, {"@type": "Question", "name": "لماذا الحد الأدنى 3 أشهر؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن القنوات تحتاج وقتًا لجمع بيانات كافية. الإعلانات تعطي إشارة أولى خلال أسابيع، وSEO يحتاج من 3 إلى 6 أشهر ليظهر أثره."}}, {"@type": "Question", "name": "ماذا لو لم تتحقق المؤشرات المتفق عليها؟", "acceptedAnswer": {"@type": "Answer", "text": "نراجع الأرقام معك شهريًا، ونعدّل الخطة أو نوقف الصرف على القناة الضعيفة."}}, {"@type": "Question", "name": "من يملك المحتوى والحسابات؟", "acceptedAnswer": {"@type": "Answer", "text": "أنت. نعمل على حساباتك، وتبقى البيانات والحملات ملكك في أي وقت."}}, {"@type": "Question", "name": "هل أحتاج ميزانية إعلانية كبيرة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. نبدأ بقناة أو قناتين حسب ميزانيتك بدل تشتيتها على كل المنصات."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "المقصد", "url": "https://almaqsd.sa", "description": "المقصد وكالة تسويق إلكتروني في السعودية: استراتيجية، SEO، إعلانات مدفوعة، ومحتوى يبني حضورًا رقميًا ويجذب عملاء تقيسهم شهرًا بشهر."}</script>
 </head>
 <body>
 <div class="progress"><i id="pbar"></i></div>
@@ -626,7 +681,8 @@ body{font-size:17px;line-height:1.6}
       <a href="#services">خدماتنا</a>
       <a href="#method">منهجيتنا</a>
       <a href="#results">النتائج</a>
-      <a href="#work">أعمالنا</a>
+      <a href="#team">الفريق</a>
+      <a href="#pricing">التسعير</a>
       <a href="#faq">الأسئلة</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px">
@@ -637,7 +693,6 @@ body{font-size:17px;line-height:1.6}
 </header>
 
 <main id="top">
-<!-- 1 · HERO -->
 <section class="hero sec--dark">
   <div class="hero__mesh" aria-hidden="true"></div>
   <!-- hero photo: "Stunning Night View of Riyadh Skyline" by abul lais (Pexels License: free for commercial use, attribution not required)
@@ -652,7 +707,7 @@ body{font-size:17px;line-height:1.6}
         <span class="mask"><span style="--d:160">لا حملات متقطعة.</span></span>
       </h1>
       <p class="hero__sub" data-rev>شركة تسويق إلكتروني في السعودية، من 2021.</p>
-      <p class="lead" data-rev>نبني لك خطة تسويق رقمي مستمرة، مش حملة بتخلص وتقف. بنحدد الرقم اللي بنشتغل عليه قبل ما نبدأ، وبنقيسه كل شهر في تقرير واحد يوريك فلوسك راحت فين ورجعت بكام.</p>
+      <p class="lead" data-rev>المقصد وكالة تسويق إلكتروني في السعودية منذ 2021. نحدد الرقم الذي نعمل عليه قبل أن ننفق أول ريال، ونقيسه كل شهر في تقرير واحد يوضح أين ذهبت ميزانيتك وماذا أعادت لك.</p>
       <div class="hero__acts" data-rev>
         <a class="btn btn--solid" href="#booking">احجز جلسة استشارية مجانية
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -660,6 +715,7 @@ body{font-size:17px;line-height:1.6}
         <a class="btn btn--ghost" href="#services">استعرض خدماتنا</a>
       </div>
       <p class="hero__note" data-rev>30 دقيقة، مراجعة سريعة لحضورك الرقمي، وخطة أولية مكتوبة. بلا التزام.</p>
+      <p class="hero__focus" data-rev>نركّز على العيادات، والمتاجر الإلكترونية، وشركات الخدمات B2B.</p>
     </div>
   </div>
 
@@ -691,80 +747,32 @@ body{font-size:17px;line-height:1.6}
     
   </div>
   <div class="hero__strip">
-      <div class="wrap hero__strip-in">
-        <div><b>8</b><span>خدمات متكاملة</span></div>
-        <div><b>4</b><span>مراحل عمل</span></div>
-        <div><b>30</b><span>دقيقة جلسة</span></div>
-        <div><b>24</b><span>ساعة رد</span></div>
-      </div>
+      <div class="wrap hero__strip-in"><p class="hero__pts">تتبع من اليوم الأول · تقرير شهري واحد · حسابك الإعلاني باسمك</p></div>
     </div>
   
 </section>
-
-<!-- PLACEHOLDER wordmarks: invented names for layout only, not real clients -->
-<section class="logos" aria-label="عملاء وشركاء (نماذج)">
+<section class="logos" aria-label="قطاعات نعمل فيها">
   <div class="wrap logos__in">
-    <span class="logos__lbl">عملاء وشركاء</span>
+    <span class="logos__lbl">قطاعات نعمل فيها</span>
     <div class="logos__mask">
       <div class="logos__track" id="logoTrack">
-        <span class="logo"><i></i>مجموعة الرياض</span>
-        <span class="logo"><i></i>أفق العقارية</span>
-        <span class="logo"><i></i>بيت التمور</span>
-        <span class="logo"><i></i>عيادات النخيل</span>
-        <span class="logo"><i></i>متاجر الواحة</span>
-        <span class="logo"><i></i>مؤسسة الفيصل</span>
-        <span class="logo"><i></i>مطاعم الريف</span>
-        <span class="logo"><i></i>شركة سدرة</span>
+        <span class="logo"><i></i>عيادات</span>
+        <span class="logo"><i></i>متاجر إلكترونية</span>
+        <span class="logo"><i></i>شركات خدمات B2B</span>
+        <span class="logo"><i></i>عيادات</span>
+        <span class="logo"><i></i>متاجر إلكترونية</span>
+        <span class="logo"><i></i>شركات خدمات B2B</span>
       </div>
     </div>
   </div>
 </section>
-
-<!-- 2 · NUMBERS -->
-<section class="sec sec--light" id="numbers">
-  <div class="wrap band">
-    <div class="band__head">
-      <p class="shead__num" data-rev>02 — المقصد بالأرقام</p>
-      <h2 class="h2" data-rev><span class="mask"><span>الأرقام التي نبني عليها</span></span></h2>
-      <p class="lead" data-rev>نشتغل مع الشركات والمتاجر والعيادات في السعودية على بناء حضور رقمي يمكن قياسه. كل رقم هنا من داخل نموذج عملنا، ما هو من تقديرات تسويقية.</p>
-      <div class="stats">
-        <div class="stat" data-rev><b data-count="8">8</b><span>خدمات تسويق متكاملة تحت سقف واحد</span></div>
-        <div class="stat" data-rev><b data-count="4">4</b><span>مراحل منهجية من الاكتشاف إلى التحسين</span></div>
-        <div class="stat" data-rev><b data-count="30">30</b><span>دقيقة جلسة استشارية مجانية</span></div>
-        <div class="stat" data-rev><b data-count="3">3</b><span>أشهر أقل مدة التزام نبدأ بها</span></div>
-      </div>
-      <p class="note" data-rev>أرقام الأداء (عدد الحملات، العملاء، الميزانيات المُدارة) تُنشر هنا بعد ما نوثّق الفترة والقطاع والمصدر.</p>
-    </div>
-    <div class="radar" data-rev aria-hidden="true">
-      <div class="radar__sweep"></div>
-      <div class="radar__core"><b>8 خدمات</b><span>قناة نمو واحدة</span></div>
-      <span class="radar__dot" style="top:18%;left:26%"></span>
-      <span class="radar__lbl" style="top:13%;left:8%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>تحسين محركات البحث</span>
-      <span class="radar__dot" style="top:34%;left:74%"></span>
-      <span class="radar__lbl" style="top:29%;left:62%"><svg viewBox="0 0 24 24"><path d="M4 10.5v3a1 1 0 0 0 1 1h2.2L11 18V6L7.2 9.5H5a1 1 0 0 0-1 1Z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>إعلانات مدفوعة</span>
-      <span class="radar__dot" style="top:62%;left:16%"></span>
-      <span class="radar__lbl" style="top:57%;left:2%"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-2.5v7L16 13"/></svg>محتوى ومؤثرون</span>
-      <span class="radar__dot" style="top:76%;left:66%"></span>
-      <span class="radar__lbl" style="top:71%;left:52%"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>متاجر إلكترونية</span>
-    </div>
-    <ul class="radar__legend">
-      <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>تحسين محركات البحث</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 10.5v3a1 1 0 0 0 1 1h2.2L11 18V6L7.2 9.5H5a1 1 0 0 0-1 1Z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>إعلانات مدفوعة</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-2.5v7L16 13"/></svg>محتوى ومؤثرون</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>متاجر إلكترونية</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M12 11v6M9 14h6"/></svg>عيادات وشركات</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 3 · ABOUT -->
 <section class="sec sec--light" id="about">
   <div class="wrap split">
     <div>
-      <p class="shead__num" data-rev>03 — من نحن</p>
+      <p class="shead__num" data-rev>01 — من نحن</p>
       <h2 class="h2" data-rev style="margin-top:14px">
-        <span class="mask"><span>ما نبدأ بالتنفيذ</span></span>
-        <span class="mask"><span>قبل ما نفهم نشاطك.</span></span>
+        <span class="mask"><span>لا نبدأ التنفيذ</span></span>
+        <span class="mask"><span>قبل أن نفهم نشاطك.</span></span>
       </h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
@@ -773,7 +781,7 @@ body{font-size:17px;line-height:1.6}
         <li data-rev><span class="numli">01</span><span class="numli__t">فريق متخصص لكل قناة، مو شخص واحد يعمل كل شيء.</span></li>
         <li data-rev><span class="numli">02</span><span class="numli__t">تقارير شهرية بأرقام واضحة، مو انطباعات.</span></li>
         <li data-rev><span class="numli">03</span><span class="numli__t">مسؤولية تحريرية على كل محتوى يُنشر باسم نشاطك.</span></li>
-        <li data-rev><span class="numli">04</span><span class="numli__t">التزام أدنى 3 أشهر، لأن النتائج تحتاج وقت قبل ما تنقاس.</span></li>
+        <li data-rev><span class="numli">04</span><span class="numli__t">التزام أدنى 3 أشهر في الخدمات الشهرية، لأن النتائج تحتاج وقتًا قبل أن تُقاس. أما الجلسة الاستشارية فبدون التزام.</span></li>
       </ul>
       <a class="btn btn--dark" href="#method" data-rev style="width:max-content;margin-top:6px">اكتشف المنهجية بالكامل
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -781,8 +789,41 @@ body{font-size:17px;line-height:1.6}
     </div>
   </div>
 </section>
-
-<!-- 4 · SERVICES RAIL -->
+<section class="sec sec--light" id="not-do">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev>02 — ما لا نفعله</p>
+        <h2 class="h2" data-rev><span class="mask"><span>ما لا نفعله، وهذا ما يميزنا.</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:360px">حدود واضحة نلتزم بها مع كل عميل، لأن الوضوح في ما لا نفعله أهم من الوعود في ما نفعله.</p>
+    </div>
+    <div class="g5" style="margin-top:26px">
+      <article class="cardx" data-rev><h3>لا نعدك بالمركز الأول في أسبوع</h3><p>SEO يحتاج من 3 إلى 6 أشهر ليظهر أثره، وأي وعد أسرع من ذلك غير صادق.</p></article>
+      <article class="cardx" data-rev><h3>لا نشتري متابعين ولا تفاعلًا وهميًا</h3><p>الأرقام المزيفة تُفسد القياس، وتخفي المشكلة الحقيقية.</p></article>
+      <article class="cardx" data-rev><h3>لا نشغّل حملة بدون تتبع تحويلات</h3><p>بدون تتبع، لا نعرف أي قناة جاءت بالعميل ولا كم كلّف.</p></article>
+      <article class="cardx" data-rev><h3>لا نحتفظ بحسابك الإعلاني</h3><p>الحساب باسمك والبيانات ملكك دائمًا، ولو قررت التوقف تبقى معك.</p></article>
+      <article class="cardx" data-rev><h3>لا نكتفي بتقرير عن المشاهدات والنقرات</h3><p>نربط كل رقم بالنتيجة التجارية: طلب، حجز، أو فرصة بيع.</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec sec--light" id="compare">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev>03 — المقارنة</p>
+        <h2 class="h2" data-rev><span class="mask"><span>كيف نختلف عن البدائل؟</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:380px">لكل طريق مزاياه. هذه مقارنة منصفة تساعدك على اختيار ما يناسب نشاطك، لا ما يناسبنا.</p>
+    </div>
+    <div style="overflow-x:auto;margin-top:26px">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">المقصد</th><th scope="col">فريق داخلي</th><th scope="col">فريلانسر</th><th scope="col">وكالة تقليدية</th></tr></thead>
+        <tbody><tr><th scope="row">التخصص في القنوات</th><td data-k="المقصد">تركيز على القنوات التي تخدم هدفك فقط، لا كل المنصات</td><td data-k="فريق داخلي">يعرف المنتج من الداخل، لكن التخصص في كل قناة محدود</td><td data-k="فريلانسر">متخصص في قناة واحدة غالبًا</td><td data-k="وكالة تقليدية">تخصص واسع يشمل قنوات كثيرة في الوقت نفسه</td></tr><tr><th scope="row">التقارير</th><td data-k="المقصد">تقرير شهري واحد يربط الصرف بالنتيجة</td><td data-k="فريق داخلي">حسب ما يتوفر من وقت الفريق</td><td data-k="فريلانسر">يختلف من شخص لآخر</td><td data-k="وكالة تقليدية">تقارير دورية، وقد تكون عامة</td></tr><tr><th scope="row">ملكية الحسابات والبيانات</th><td data-k="المقصد">الحسابات والبيانات باسمك دائمًا</td><td data-k="فريق داخلي">ملكك بالكامل</td><td data-k="فريلانسر">غالبًا باسمك</td><td data-k="وكالة تقليدية">قد تكون باسم الوكالة في بعض النماذج</td></tr><tr><th scope="row">المرونة</th><td data-k="المقصد">خطة تُراجع شهريًا حسب الأرقام</td><td data-k="فريق داخلي">عالية، لكن مرتبطة بطاقة الفريق</td><td data-k="فريلانسر">عالية وسريعة</td><td data-k="وكالة تقليدية">أقل مرونة بسبب الإجراءات</td></tr><tr><th scope="row">التكلفة التقريبية</th><td data-k="المقصد">متوسطة</td><td data-k="فريق داخلي">مرتفعة (رواتب وتدريب)</td><td data-k="فريلانسر">منخفضة</td><td data-k="وكالة تقليدية">مرتفعة</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 <section class="sec--light" id="services" style="padding-block:0">
   <div class="rail" id="rail">
     <div class="rail__stick">
@@ -804,14 +845,14 @@ body{font-size:17px;line-height:1.6}
        07 Thirdman, "Man and Woman Using a Digital Tablet and Laptop" https://www.pexels.com/photo/7984728/
        08 Ron Lach, "Office Colleagues in Hijab Standing and Reading Papers" https://www.pexels.com/photo/10347165/
   -->
-<article class="card-s" data-n="01" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="3693" height="5532" alt="" loading="lazy" style="object-position:50% 30%"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
-        <article class="card-s" data-n="02" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على مدى طويل حتى تصير الزيارات أصل ما يعتمد على ميزانية إعلانات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6720" height="4480" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
-        <article class="card-s" data-n="03" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6000" height="4000" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 10.8l7.2-3.4M8.4 13.2l7.2 3.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
-        <article class="card-s" data-n="04" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة مو مجرد عدد المشاهدات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="4000" height="2667" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h2l2.4 9.2h9.2L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
-        <article class="card-s" data-n="05" style="--acc-x:#E07B00"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى توصل الفرصة كاملة مو مجرد رقم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6720" height="4480" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4z"/><path d="M14 6l4 4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
-        <article class="card-s" data-n="06" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6020" height="4014" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
-        <article class="card-s" data-n="07" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6549" height="4366" alt="" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
-        <article class="card-s" data-n="08" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="" loading="lazy" style="object-position:50% 25%"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10H5.2L4 9z"/><path d="M8 9a4 4 0 018 0"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
+<article class="card-s" data-n="01" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">01</span><h3>التسويق بالأداء</h3><p>نصمم وندير حملات إعلانية على Google وMeta وTikTok حول هدف تجاري واحد: تكلفة عميل أقل وطلبات أكثر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8284730/pexels-photo-8284730.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="3693" height="5532" alt="التسويق بالأداء — صورة توضيحية" loading="lazy" style="object-position:50% 30%"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M15 8h4v4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Google Ads</span><span class="chip">Meta</span><span class="chip">TikTok</span></div></article>
+        <article class="card-s" data-n="02" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">02</span><h3>تحسين محركات البحث</h3><p>بنية تقنية سليمة، ومحتوى يستهدف نية البحث، وسلطة تُبنى على المدى الطويل حتى تصبح الزيارات أصلًا لا يعتمد على ميزانية الإعلانات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8154160/pexels-photo-8154160.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6720" height="4480" alt="تحسين محركات البحث — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">SEO تقني</span><span class="chip">محتوى</span><span class="chip">روابط</span></div></article>
+        <article class="card-s" data-n="03" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">03</span><h3>إدارة منصات التواصل</h3><p>خطة محتوى شهرية، وتصميم، ونشر، وإدارة مجتمع، ورد على الرسائل بلغة علامتك.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8303323/pexels-photo-8303323.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6000" height="4000" alt="إدارة منصات التواصل — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 10.8l7.2-3.4M8.4 13.2l7.2 3.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">خطة محتوى</span><span class="chip">إدارة مجتمع</span></div></article>
+        <article class="card-s" data-n="04" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">04</span><h3>حملات المؤثرين والمحتوى</h3><p>اختيار المؤثر المناسب لجمهورك، وإدارة الاتفاق والرسالة، وقياس أثر الحملة مو مجرد عدد المشاهدات.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4620863/pexels-photo-4620863.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="4000" height="2667" alt="حملات المؤثرين والمحتوى — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h2l2.4 9.2h9.2L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">اختيار</span><span class="chip">إدارة</span><span class="chip">قياس</span></div></article>
+        <article class="card-s" data-n="05" style="--acc-x:#E07B00"><span class="card-s__bar"></span><span class="card-s__n">05</span><h3>توليد العملاء المحتملين</h3><p>صفحات هبوط، ونماذج، وتتبع تحويلات، وربط مع فريق البيع حتى توصل الفرصة كاملة مو مجرد رقم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7984478/pexels-photo-7984478.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6720" height="4480" alt="توليد العملاء المحتملين — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4z"/><path d="M14 6l4 4"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">Landing</span><span class="chip">تتبع</span></div></article>
+        <article class="card-s" data-n="06" style="--acc-x:#0E8C8F"><span class="card-s__bar"></span><span class="card-s__n">06</span><h3>نمو المتاجر الإلكترونية</h3><p>تحسين معدل التحويل، وصفحات المنتجات، وسلة الشراء، والحملات الموسمية على أساس أرقام المتجر.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/10341099/pexels-photo-10341099.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6020" height="4014" alt="نمو المتاجر الإلكترونية — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">CRO</span><span class="chip">حملات</span></div></article>
+        <article class="card-s" data-n="07" style="--acc-x:#FF9008"><span class="card-s__bar"></span><span class="card-s__n">07</span><h3>تطوير المواقع وتجربة المستخدم</h3><p>موقع سريع، واضح، مبني على رحلة العميل، وقابل للقياس من أول زيارة.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="6549" height="4366" alt="تطوير المواقع وتجربة المستخدم — صورة توضيحية" loading="lazy"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">سرعة</span><span class="chip">UX</span></div></article>
+        <article class="card-s" data-n="08" style="--acc-x:#10ACAF"><span class="card-s__bar"></span><span class="card-s__n">08</span><h3>الهوية البصرية</h3><p>اسم، وشعار، وألوان، ونبرة صوت تجعل علامتك تُعرف وتُتذكر في سوق مزدحم.</p><div class="card-s__media"><img class="card-s__img" src="https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/10347165/pexels-photo-10347165.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:1024px) 82vw, 420px" decoding="async" width="900" height="600" alt="الهوية البصرية — صورة توضيحية" loading="lazy" style="object-position:50% 25%"><span class="card-s__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10H5.2L4 9z"/><path d="M8 9a4 4 0 018 0"/></svg></span></div><div class="card-s__meter"></div><div class="card-s__foot"><span class="chip">هوية</span><span class="chip">نبرة</span></div></article>
       </div>
       <div class="wrap">
         <div class="rail__hint"><span>اسحب</span><div class="rail__bar"><i id="railBar"></i></div><span>08 خدمات</span></div>
@@ -819,61 +860,12 @@ body{font-size:17px;line-height:1.6}
     </div>
   </div>
 </section>
-
-<!-- 5 · CASES (dark) -->
-<section class="sec sec--dark" id="results">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__l">
-        <p class="shead__num" data-rev style="color:var(--mut-d)">05 — دراسات الحالة</p>
-        <h2 class="h2" data-rev><span class="mask"><span>نتائج يمكن عدّها، ما تُوصف.</span></span></h2>
-      </div>
-      <p class="lead" data-rev style="max-width:380px">كل دراسة حالة تعرض نقطة البداية، واللي تغيّر، والرقم اللي قِسنا عليه. البطاقات اللي ما توثّقت أرقامها بعد تُعلَّم بوضوح.</p>
-    </div>
-    <div class="cases">
-            <!-- case-study photos: Pexels License (free for commercial use, attribution not required)
-           1 Mikhail Nilov, "A Man and a Woman Looking at a Laptop Screen" https://www.pexels.com/photo/8938681/
-           2 محمد عزام الشيخ يوسف, "Young Hijabi Doctor in Syrian Hospital" https://www.pexels.com/photo/31141459/
-           3 Ron Lach, "Working Women in Hijab in Office" https://www.pexels.com/photo/10347520/
-           PLACEHOLDER METRICS in the three cards below (data-ph-group="case-metrics"), invented for layout only:
-             card 1: تكلفة الطلب 30% أقل | معدل التحويل 2.9% | المدة 90 يوم
-             card 2: كلمات في الصفحة الأولى 40 كلمة | زيارات عضوية 150% زيادة | المدة 6 أشهر
-             card 3: فرص مؤهلة 70 فرصة | تكلفة الفرصة 25% أقل | المدة 120 يوم
-           Replace with real figures once the client results are documented.
-      -->
-<article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/8938681/pexels-photo-8938681.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/8938681/pexels-photo-8938681.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8938681/pexels-photo-8938681.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="3813" height="5712" alt="" loading="lazy" style="object-position:50% 30%">
-        <span class="case__tag">متجر إلكتروني · Google Ads + SEO</span>
-        <h3>كيف رفعنا طلبات متجر في القطاع الغذائي</h3>
-        <p>إعادة بناء بنية الحملات، وتتبع تحويلات دقيق، وصفحات هبوط أخف. النتيجة: طلبات أكثر بتكلفة أقل لكل طلب.</p>
-        <div class="case__m"><div><b data-ph="1" data-ph-group="case-metrics">30% أقل</b><span>تكلفة الطلب</span></div><div><b data-ph="1" data-ph-group="case-metrics">2.9%</b><span>معدل التحويل</span></div><div><b data-ph="1" data-ph-group="case-metrics">90 يوم</b><span>المدة</span></div></div>
-      </article>
-      <article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/31141459/pexels-photo-31141459.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/31141459/pexels-photo-31141459.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/31141459/pexels-photo-31141459.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="4480" height="6720" alt="" loading="lazy" style="object-position:50% 22%">
-        <span class="case__tag">عيادة · SEO محلي</span>
-        <h3>من صفحة رابعة إلى الثلاثة الأوائل</h3>
-        <p>تحسين الصفحات المحلية، وبنية الخدمات، ومحتوى يجيب على أسئلة المرضى قبل الحجز.</p>
-        <div class="case__m"><div><b data-ph="1" data-ph-group="case-metrics">40 كلمة</b><span>كلمات في الصفحة الأولى</span></div><div><b data-ph="1" data-ph-group="case-metrics">150% زيادة</b><span>زيارات عضوية</span></div><div><b data-ph="1" data-ph-group="case-metrics">6 أشهر</b><span>المدة</span></div></div>
-      </article>
-      <article class="case" data-rev>
-        <img class="case__img" src="https://images.pexels.com/photos/10347520/pexels-photo-10347520.jpeg?auto=compress&cs=tinysrgb&w=800" srcset="https://images.pexels.com/photos/10347520/pexels-photo-10347520.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10347520/pexels-photo-10347520.jpeg?auto=compress&cs=tinysrgb&w=800 800w" sizes="(max-width:640px) 86vw, 380px" decoding="async" width="6224" height="4140" alt="" loading="lazy">
-        <span class="case__tag">خدمات B2B · توليد عملاء</span>
-        <h3>فرص بيع مؤهلة بدل استفسارات عامة</h3>
-        <p>نموذج تأهيل، وتتبع مصدر كل فرصة، وربط الحملات بمرحلة البيع لا بالنقرة فقط.</p>
-        <div class="case__m"><div><b data-ph="1" data-ph-group="case-metrics">70 فرصة</b><span>فرص مؤهلة</span></div><div><b data-ph="1" data-ph-group="case-metrics">25% أقل</b><span>تكلفة الفرصة</span></div><div><b data-ph="1" data-ph-group="case-metrics">120 يوم</b><span>المدة</span></div></div>
-      </article>
-    </div>
-    <p class="note" data-rev>الأرقام المعروضة مبدئية، وتُستبدل بالأرقام الفعلية بعد موافقة العميل على النشر وتوثيق فترة القياس.</p>
-  </div>
-</section>
-
-<!-- 6 · METHOD (light, sticky) -->
 <section class="sec sec--light" id="method">
   <div class="wrap proc">
     <div class="proc__left">
-      <p class="shead__num" data-rev>06 — منهجية العمل</p>
+      <p class="shead__num" data-rev>05 — منهجية العمل</p>
       <h2 class="h2" data-rev><span class="mask"><span>من الفهم إلى النتيجة،</span></span><span class="mask"><span>في أربع مراحل.</span></span></h2>
-      <p class="lead" data-rev>ما نبدأ بتنفيذ خدمة قبل ما نفهم أهدافك، وجمهورك، ومنافسيك، والفرص المتاحة لنشاطك.</p>
+      <p class="lead" data-rev>لا ننفذ أي خدمة قبل أن نفهم أهدافك، وجمهورك، ومنافسيك، والفرص المتاحة لنشاطك.</p>
       <a class="btn btn--dark" href="#booking" data-rev style="width:max-content">احجز جلسة استشارية
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
       </a>
@@ -886,13 +878,11 @@ body{font-size:17px;line-height:1.6}
     </div>
   </div>
 </section>
-
-<!-- 7 · WHAT CHANGES (accent band) -->
 <section class="sec sec--acc acc-band" id="timeline">
   <div class="wrap">
     <div class="shead" style="margin-bottom:0">
       <div class="shead__l">
-        <p class="shead__num" data-rev style="color:#0A3A44">07 — ماذا يتغير ومتى</p>
+        <p class="shead__num" data-rev style="color:#0A3A44">06 — ماذا يتغير ومتى</p>
         <h2 class="h2" data-rev><span class="mask"><span>النتائج ما تجي <span class="hl">دفعة واحدة</span>.</span></span></h2>
       </div>
       <p class="lead" data-rev style="max-width:380px;color:#0A3A44">هذا اللي يبدأ يظهر في كل مرحلة، واللي ينقاس فيها.</p>
@@ -905,16 +895,64 @@ body{font-size:17px;line-height:1.6}
     </div>
   </div>
 </section>
-
-<!-- 8 · WORK (light) -->
+<section class="sec sec--light" id="numbers">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev>07 — كيف نعمل بالأرقام</p>
+        <h2 class="h2" data-rev><span class="mask"><span>كيف نعمل بالأرقام.</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:380px">قبل أي تنفيذ نتفق على رقم واحد نقيسه، ونبني عليه كل شهر. لا شعارات ولا أرقام بلا مصدر.</p>
+    </div>
+    <div class="g3" style="margin-top:26px">
+      <article class="cardx" data-rev>
+        <span class="cardx__n">01</span>
+        <h3>رقم نجاح محدد قبل البدء</h3>
+        <p>نتفق معك على المؤشر الذي سنقيسه (تكلفة عميل، طلبات، فرص مؤهلة) قبل أي تنفيذ.</p>
+      </article>
+      <article class="cardx" data-rev>
+        <span class="cardx__n">02</span>
+        <h3>تتبع من اليوم الأول</h3>
+        <p>تتبع تحويلات مضبوط قبل إطلاق أي حملة، حتى لا نقرأ أرقامًا لا نثق بها لاحقًا.</p>
+      </article>
+      <article class="cardx" data-rev>
+        <span class="cardx__n">03</span>
+        <h3>تقرير شهري واحد</h3>
+        <p>ما صُرف، وما نتج، وما سنغيّره في الشهر القادم. صفحة واحدة تقرأها في دقيقتين.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec sec--dark" id="results">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev style="color:var(--mut-d)">08 — التقرير الشهري</p>
+        <h2 class="h2" data-rev><span class="mask"><span>هكذا يبدو تقريرك الشهري.</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:380px">صفحة واحدة تجيب على ثلاثة أسئلة: كم صرفنا، وماذا نتج، وما الذي سنغيّره الشهر القادم.</p>
+    </div>
+    <div class="rpt" data-rev>
+      <span class="rpt__badge">نموذج توضيحي ببيانات افتراضية</span>
+      <div class="g5" style="margin-top:18px">
+        <div class="cardx"><span class="cardx__n">الصرف</span><b class="rpt__v">12,000 ريال</b></div>
+        <div class="cardx"><span class="cardx__n">العملاء المحتملون</span><b class="rpt__v">96</b></div>
+        <div class="cardx"><span class="cardx__n">تكلفة العميل المحتمل</span><b class="rpt__v">125 ريال</b></div>
+        <div class="cardx"><span class="cardx__n">أفضل قناة</span><b class="rpt__v">Google Ads</b></div>
+        <div class="cardx"><span class="cardx__n">توصية الشهر القادم</span><b class="rpt__v">زيادة ميزانية البحث 20%</b></div>
+      </div>
+      <p class="note" data-rev style="color:var(--mut-d)">ندرج دراسات الحالة الموثقة هنا فور موافقة العملاء على النشر.</p>
+    </div>
+  </div>
+</section>
 <section class="sec sec--light" id="work">
   <div class="wrap">
     <div class="shead">
       <div class="shead__l">
-        <p class="shead__num" data-rev>08 — معرض الأعمال</p>
+        <p class="shead__num" data-rev>09 — معرض الأعمال</p>
         <h2 class="h2" data-rev><span class="mask"><span>أعمال تُظهر كيف نفكر وننفّذ.</span></span></h2>
       </div>
-      <p class="lead" data-rev style="max-width:340px">نماذج من الحملات، والتصميمات، والمحتوى، والهويات، وصفحات الهبوط.</p>
+      <p class="lead" data-rev style="max-width:340px">نماذج من الحملات، والتصميمات، والمحتوى، والهويات، وصفحات الهبوط. الصور الحالية توضيحية.</p>
     </div>
     <div class="gal">
             <!-- gallery photos: Pexels License (free for commercial use, attribution not required)
@@ -924,52 +962,48 @@ body{font-size:17px;line-height:1.6}
            4 chart screen https://www.pexels.com/photo/4604639/
            5 RDNE Stock project, "Woman recording herself using Mobile Camera" https://www.pexels.com/photo/4910391/
       -->
-<a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="5184" height="3456" alt="" loading="lazy"><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="4527" height="3022" alt="" loading="lazy"><span><b>هوية بصرية</b><small>علامة خدمات</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="4000" height="6000" alt="" loading="lazy" style="object-position:50% 20%"><span><b>صفحة هبوط</b><small>عيادة أسنان</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="" loading="lazy"><span><b>خطة محتوى</b><small>متجر إلكتروني</small></span></a>
-      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="5256" height="3504" alt="" loading="lazy" style="object-position:50% 35%"><span><b>حملة مؤثرين</b><small>قطاع مطاعم</small></span></a>
+<a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8938631/pexels-photo-8938631.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="5184" height="3456" alt="حملة أداء متعددة القنوات — صورة توضيحية" loading="lazy"><span><b>حملة أداء متعددة القنوات</b><small>Google · Meta · TikTok</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/8939057/pexels-photo-8939057.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="4527" height="3022" alt="هوية بصرية — صورة توضيحية" loading="lazy"><span><b>هوية بصرية</b><small>علامة خدمات</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="4000" height="6000" alt="صفحة هبوط — صورة توضيحية" loading="lazy" style="object-position:50% 20%"><span><b>صفحة هبوط</b><small>عيادة أسنان</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4604639/pexels-photo-4604639.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="1000" height="700" alt="خطة محتوى — صورة توضيحية" loading="lazy"><span><b>خطة محتوى</b><small>متجر إلكتروني</small></span></a>
+      <a href="#booking" data-rev><img class="gal__img" src="https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/4910391/pexels-photo-4910391.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 40vw" decoding="async" width="5256" height="3504" alt="حملة مؤثرين — صورة توضيحية" loading="lazy" style="object-position:50% 35%"><span><b>حملة مؤثرين</b><small>قطاع مطاعم</small></span></a>
     </div>
     <p class="note" data-rev>الصور نماذج بصرية من مكتبة Pexels المجانية، تُستبدل بصور أعمال المقصد الحقيقية.</p>
   </div>
 </section>
-
-<!-- 9 · TESTIMONIALS (dark) -->
-<section class="sec sec--dark" id="voices">
+<section class="sec sec--light" id="team">
   <div class="wrap">
     <div class="shead">
       <div class="shead__l">
-        <p class="shead__num" data-rev style="color:var(--mut-d)">09 — آراء العملاء</p>
-        <h2 class="h2" data-rev><span class="mask"><span>شركاء يشاركوننا رحلة النمو.</span></span></h2>
+        <p class="shead__num" data-rev>10 — الفريق</p>
+        <h2 class="h2" data-rev><span class="mask"><span>من يقف خلف المقصد.</span></span></h2>
       </div>
+      <p class="lead" data-rev style="max-width:360px">[بانتظار البيانات: قصة تأسيس المقصد في 3 جمل]</p>
     </div>
-    <div class="quotes">
-      <article class="quote" data-rev>
-        <div class="qstars" aria-label="5 من 5">★★★★★</div>
-        <p>”كنا نصرف ميزانية إعلانية بدون قياس واضح. بعد المدة مع المقصد صرنا نعرف تكلفة كل عميل، وانخفضت النسبة.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/34171709/pexels-photo-34171709.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+    <div class="g3" style="margin-top:26px">
+      <article class="cardx" data-rev>
+        <div class="team__av" aria-hidden="true">؟</div>
+        <h3>[بانتظار البيانات: اسم عضو الفريق]</h3>
+        <p>[بانتظار البيانات: المسمى الوظيفي والتخصص]</p>
       </article>
-      <article class="quote" data-rev>
-        <div class="qstars" aria-label="5 من 5">★★★★★</div>
-        <p>”أول مرة نشوف تقرير يشرح لنا بالأرقام وين يروح كل ريال، واللي لازم نوقفه.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/5125251/pexels-photo-5125251.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+      <article class="cardx" data-rev>
+        <div class="team__av" aria-hidden="true">؟</div>
+        <h3>[بانتظار البيانات: اسم عضو الفريق]</h3>
+        <p>[بانتظار البيانات: المسمى الوظيفي والتخصص]</p>
       </article>
-      <article class="quote" data-rev>
-        <div class="qstars" aria-label="5 من 5">★★★★★</div>
-        <p>”التنفيذ كان أسرع مما توقعنا، والتواصل واضح. الفريق يقول اللي ممكن واللي ما ممكن.“</p>
-        <div class="quote__who"><img class="quote__av" src="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200" srcset="https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=96 96w, https://images.pexels.com/photos/33338166/pexels-photo-33338166.jpeg?auto=compress&cs=tinysrgb&w=200 200w" sizes="56px" decoding="async" width="220" height="220" alt="" loading="lazy"><div><b class="ph">اسم العميل</b><span>المسمى الوظيفي · النشاط</span></div></div>
+      <article class="cardx" data-rev>
+        <div class="team__av" aria-hidden="true">؟</div>
+        <h3>[بانتظار البيانات: اسم عضو الفريق]</h3>
+        <p>[بانتظار البيانات: المسمى الوظيفي والتخصص]</p>
       </article>
     </div>
-    <p class="note" data-rev style="color:var(--mut-d)">النصوص أعلاه نماذج تحريرية بانتظار موافقة العملاء على النشر.</p>
   </div>
 </section>
-
-<!-- 10 · PRICING (light) -->
 <section class="sec sec--light" id="pricing">
   <div class="wrap">
     <div class="shead">
       <div class="shead__l">
-        <p class="shead__num" data-rev>10 — التسعير</p>
+        <p class="shead__num" data-rev>11 — التسعير</p>
         <h2 class="h2" data-rev><span class="mask"><span>كيف تُحسب التكلفة عندنا.</span></span></h2>
       </div>
       <p class="lead" data-rev style="max-width:380px">التكلفة على نموذجين منفصلين: تكلفة إدارة شهرية، وميزانية إعلانية تُدفع للمنصات ولا تمر عبرنا. في الجلسة نعطيك رقم محدد لنشاطك، مو نطاق عام.</p>
@@ -977,7 +1011,7 @@ body{font-size:17px;line-height:1.6}
     <div class="price">
       <article class="plan" data-rev>
         <h3>تكلفة الإدارة الشهرية</h3>
-        <p style="font-size:14px;color:var(--mut)">تبدأ من الحد الأدنى للتكلفة <span class="ph">ريال شهريًا</span>، وتزيد حسب عدد القنوات وحجم العمل.</p>
+        <p style="font-size:14px;color:var(--mut)">تبدأ من <span class="ph">[بانتظار البيانات: الحد الأدنى الشهري بالريال]</span> ريال شهريًا، وتزيد حسب عدد القنوات وحجم العمل.</p>
         <ul><li>استراتيجية وخطة تنفيذ</li><li>إدارة القنوات والتقارير</li><li>تحسين شهري على الأرقام</li></ul>
       </article>
       <article class="plan plan--hi" data-rev>
@@ -986,15 +1020,64 @@ body{font-size:17px;line-height:1.6}
         <ul><li>حساب إعلاني باسمك</li><li>شفافية كاملة في الصرف</li><li>تقرير أداء لكل حملة</li></ul>
       </article>
     </div>
+    <div class="cardx" data-rev style="margin-top:20px;max-width:820px">
+      <h3>مثال توضيحي</h3>
+      <p>نشاط يريد قناتين (SEO + إعلانات مدفوعة). ما الذي تشمله الخطة؟ استراتيجية، إدارة القناتين، تتبع التحويلات، وتقرير شهري.</p>
+    </div>
   </div>
 </section>
-
-<!-- 11 · FAQ (light) -->
+<section class="sec sec--light" id="calculator">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__l">
+        <p class="shead__num" data-rev>12 — الحاسبة</p>
+        <h2 class="h2" data-rev><span class="mask"><span>قدّر تكلفة العميل.</span></span></h2>
+      </div>
+      <p class="lead" data-rev style="max-width:380px">أدخل أرقامك المتوقعة، وشاهد التقدير يتحدث لحظيًا. النتيجة تعتمد على مدخلاتك وحدها.</p>
+    </div>
+    <div class="calc" style="margin-top:26px">
+      <div class="calc__form">
+        <label>الميزانية الإعلانية الشهرية (ريال)<input type="number" id="cBudget" inputmode="decimal" min="0" step="100" placeholder="10000" aria-label="الميزانية الإعلانية الشهرية بالريال"></label>
+        <label>تكلفة النقرة المتوقعة (ريال)<input type="number" id="cCpc" inputmode="decimal" min="0" step="0.1" placeholder="2.5" aria-label="تكلفة النقرة المتوقعة بالريال"></label>
+        <label>نسبة تحويل الزائر إلى عميل محتمل (%)<input type="number" id="cRate1" inputmode="decimal" min="0" max="100" step="0.1" placeholder="4" aria-label="نسبة تحويل الزائر إلى عميل محتمل"></label>
+        <label>نسبة تحويل العميل المحتمل إلى عميل (%)<input type="number" id="cRate2" inputmode="decimal" min="0" max="100" step="0.1" placeholder="20" aria-label="نسبة تحويل العميل المحتمل إلى عميل"></label>
+        <label style="grid-column:1/-1">متوسط قيمة العميل (ريال)<input type="number" id="cValue" inputmode="decimal" min="0" step="100" placeholder="1500" aria-label="متوسط قيمة العميل بالريال"></label>
+        <p class="calc__err" id="cErr" role="status" aria-live="polite"></p>
+      </div>
+      <div class="calc__out" aria-live="polite">
+        <div class="calc__k"><b id="oClicks">—</b><span>عدد النقرات</span></div>
+        <div class="calc__k"><b id="oLeads">—</b><span>العملاء المحتملون</span></div>
+        <div class="calc__k"><b id="oCust">—</b><span>العملاء</span></div>
+        <div class="calc__k"><b id="oCpa">—</b><span>تكلفة العميل الواحد</span></div>
+        <div class="calc__k" style="grid-column:1/-1"><b id="oRoas">—</b><span>العائد التقديري على الإنفاق</span></div>
+      </div>
+    </div>
+    <p class="note" data-rev style="font-size:13px;color:var(--mut)">تقدير توضيحي يعتمد على الأرقام التي أدخلتها، وليس وعدًا بنتيجة.</p>
+    <a class="btn btn--dark" href="#booking" data-rev style="width:max-content;margin-top:14px">ناقش أرقامك معنا في جلسة مجانية
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+<section class="sec sec--light" id="objections">
+  <div class="wrap split split--faq">
+    <div>
+      <p class="shead__num" data-rev>13 — أسئلة قبل أن تبدأ</p>
+      <h2 class="h2" data-rev style="margin-top:14px"><span class="mask"><span>أسئلة تدور في بالك قبل أن تبدأ.</span></span></h2>
+    </div>
+    <div class="faq">
+      <div class="faq__item"><button class="faq__q">لماذا الحد الأدنى 3 أشهر؟<i></i></button><div class="faq__a"><p>لأن القنوات تحتاج وقتًا لجمع بيانات كافية. الإعلانات تعطي إشارة أولى خلال أسابيع، وSEO يحتاج من 3 إلى 6 أشهر ليظهر أثره.</p></div></div>
+      <div class="faq__item"><button class="faq__q">ماذا لو لم تتحقق المؤشرات المتفق عليها؟<i></i></button><div class="faq__a"><p>نراجع الأرقام معك شهريًا، ونعدّل الخطة أو نوقف الصرف على القناة الضعيفة.</p></div>
+        <!-- راجع هذا الالتزام مع الإدارة قبل النشر --></div>
+      <div class="faq__item"><button class="faq__q">من يملك المحتوى والحسابات؟<i></i></button><div class="faq__a"><p>أنت. نعمل على حساباتك، وتبقى البيانات والحملات ملكك في أي وقت.</p></div></div>
+      <div class="faq__item"><button class="faq__q">هل أحتاج ميزانية إعلانية كبيرة؟<i></i></button><div class="faq__a"><p>لا. نبدأ بقناة أو قناتين حسب ميزانيتك بدل تشتيتها على كل المنصات.</p></div></div>
+    </div>
+  </div>
+</section>
 <section class="sec sec--light" id="faq">
   <div class="wrap split split--faq">
     <div>
-      <p class="shead__num" data-rev>11 — الأسئلة الشائعة</p>
-      <h2 class="h2" data-rev style="margin-top:14px"><span class="mask"><span>أسئلة قبل أن تبدأ.</span></span></h2>
+      <p class="shead__num" data-rev>14 — الأسئلة الشائعة</p>
+      <h2 class="h2" data-rev style="margin-top:14px"><span class="mask"><span>الأسئلة الشائعة.</span></span></h2>
     </div>
     <div class="faq">
       <div class="faq__item"><button class="faq__q">كم تكلفة شركة تسويق إلكتروني في السعودية؟<i></i></button><div class="faq__a"><p>التكلفة عندنا على نموذجين منفصلين: تكلفة إدارة شهرية، وميزانية إعلانية تُدفع للمنصات ولا تمر عبرنا. تكلفة الإدارة تبدأ من حد أدنى شهري، وتزيد حسب القنوات وحجم العمل. المبلغ المحدد لنشاطك يظهر في جلسة الاستشارة.</p></div></div>
@@ -1005,23 +1088,30 @@ body{font-size:17px;line-height:1.6}
     </div>
   </div>
 </section>
-
-<!-- 12 · BOOKING (dark) -->
 <section class="sec sec--dark" id="booking">
   <div class="wrap book">
     <div>
       <p class="eb" data-rev><i></i> أربعة حقول فقط، والتواصل عبر واتساب</p>
       <h2 class="h2" data-rev style="margin-top:18px"><span class="mask"><span>جاهز تجعل التسويق</span></span><span class="mask"><span>يعمل لصالحك؟</span></span></h2>
       <p class="lead" data-rev style="margin-top:16px">أخبرنا عن نشاطك، ونتواصل معك عبر واتساب خلال 24 ساعة عمل بموعد الجلسة. 30 دقيقة، مراجعة سريعة لحضورك الرقمي، وخطة أولية مكتوبة. بدون التزام وبدون عقد.</p>
-      <p class="note" data-rev style="color:var(--mut-d)">النموذج غير موصول بعد — يُربط بصفحة الحجز أو واتساب قبل النشر.</p>
+      
     </div>
-    <form class="book__form" data-rev onsubmit="return false">
-      <input type="text" placeholder="الاسم" aria-label="الاسم">
-      <input type="tel" placeholder="رقم واتساب" aria-label="رقم واتساب">
-      <input type="text" class="full" placeholder="اسم النشاط أو الموقع" aria-label="اسم النشاط">
-      <select class="full" aria-label="الخدمة المطلوبة"><option>ما تحتاجه أكثر؟</option><option>SEO</option><option>إعلانات مدفوعة</option><option>منصات التواصل</option><option>متجر إلكتروني</option><option>هوية بصرية</option></select>
-      <button class="btn btn--solid full" type="submit">أرسل الطلب</button>
+    <form class="book__form" id="bookForm" data-rev novalidate>
+      <input type="text" name="name" placeholder="الاسم" aria-label="الاسم" autocomplete="name">
+      <input type="tel" name="phone" placeholder="رقم واتساب" aria-label="رقم واتساب" inputmode="tel" autocomplete="tel">
+      <input type="text" class="full" name="biz" placeholder="اسم النشاط أو الموقع" aria-label="اسم النشاط" autocomplete="organization">
+      <select class="full" name="svc" aria-label="الخدمة المطلوبة"><option>ما تحتاجه أكثر؟</option><option>SEO</option><option>إعلانات مدفوعة</option><option>منصات التواصل</option><option>متجر إلكتروني</option><option>هوية بصرية</option></select>
+      <button class="btn btn--solid full" type="submit">أرسل الطلب عبر واتساب</button>
+      <p class="book__msg full" id="bookMsg" hidden></p>
     </form>
+      <div class="book__after" data-rev>
+        <h3>ماذا يحدث بعد الإرسال؟</h3>
+        <ol>
+          <li>نتواصل معك عبر واتساب خلال 24 ساعة عمل.</li>
+          <li>نحدد موعد الجلسة (30 دقيقة).</li>
+          <li>تخرج بخطة أولية مكتوبة، بدون أي التزام.</li>
+        </ol>
+      </div>
   </div>
 </section>
 </main>
@@ -1038,6 +1128,16 @@ body{font-size:17px;line-height:1.6}
         <div class="ftr__col"><h4>الشركة</h4><ul><li><a href="#about">من نحن</a></li><li><a href="#method">منهجيتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#faq">الأسئلة</a></li></ul></div>
         <div class="ftr__col"><h4>تواصل</h4><ul><li><a href="#booking">احجز جلسة استشارية</a></li><li><a href="https://almaqsd.sa">almaqsd.sa</a></li><li><span class="ph">رقم واتساب</span></li><li><span class="ph">البريد الإلكتروني</span></li></ul></div>
       </nav>
+    </div>
+      <div class="ftr__entity">
+        <h4>بيانات المنشأة</h4>
+        <ul>
+          <li><span>المدينة والمقر</span><b>[بانتظار البيانات: المدينة والمقر]</b></li>
+          <li><span>السجل التجاري</span><b>[بانتظار البيانات: رقم السجل التجاري]</b></li>
+          <li><span>البريد الإلكتروني</span><b>[بانتظار البيانات: البريد الإلكتروني]</b></li>
+          <li><span>واتساب</span><b dir="ltr">+966 50 888 9596</b></li>
+        </ul>
+      </div>
     </div>
     <div class="ftr__end"><span>© <span id="yr">2026</span> المقصد — جميع الحقوق محفوظة.</span><div class="ftr__meta"><a class="ftr__wa" href="https://wa.me/966508889596" target="_blank" rel="noopener noreferrer" aria-label="تواصل مع المقصد على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg>واتساب</a><span>نسخة درافت · غير مفهرسة</span></div></div>
   </div>
@@ -1475,5 +1575,56 @@ body{font-size:17px;line-height:1.6}
 })();
 </script>
 
+<script>
+  /* calculator */
+  (function(){
+    var ids=['cBudget','cCpc','cRate1','cRate2','cValue'];
+    var el={}; ids.forEach(function(k){ el[k]=document.getElementById(k); });
+    var err=document.getElementById('cErr');
+    if(!el.cBudget) return;
+    function num(x){ var v=parseFloat(x); return isNaN(v)?null:v; }
+    function fmt(n,d){ return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+    function calc(){
+      var b=num(el.cBudget.value), cpc=num(el.cCpc.value), r1=num(el.cRate1.value), r2=num(el.cRate2.value), val=num(el.cValue.value);
+      var msg='';
+      if(b!==null&&b<0) msg='الميزانية لا يمكن أن تكون سالبة.';
+      else if(cpc!==null&&cpc<0) msg='تكلفة النقرة لا يمكن أن تكون سالبة.';
+      else if((r1!==null&&(r1<0||r1>100))||(r2!==null&&(r2<0||r2>100))) msg='النسب تُكتب بين 0 و100.';
+      else if(val!==null&&val<0) msg='قيمة العميل لا يمكن أن تكون سالبة.';
+      else if(b>0&&cpc===0) msg='تكلفة النقرة لا يمكن أن تكون صفرًا.';
+      err.textContent=msg;
+      var out={oClicks:'—',oLeads:'—',oCust:'—',oCpa:'—',oRoas:'—'};
+      if(!msg&&b>0&&cpc>0&&r1!==null&&r2!==null&&val!==null){
+        var clicks=b/cpc, leads=clicks*(r1/100), cust=leads*(r2/100);
+        out.oClicks=fmt(Math.round(clicks));
+        out.oLeads=fmt(leads,1);
+        out.oCust=fmt(cust,1);
+        out.oCpa=cust>0?fmt(b/cust)+' ريال':'—';
+        out.oRoas=b>0?fmt((cust*val)/b,2)+'×':'—';
+      }
+      Object.keys(out).forEach(function(k){ document.getElementById(k).textContent=out[k]; });
+    }
+    ids.forEach(function(k){ el[k].addEventListener('input',calc); });
+    calc();
+  })();
+
+  /* booking form -> whatsapp */
+  (function(){
+    var f=document.getElementById('bookForm');
+    if(!f) return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.querySelector('[name=name]').value.trim();
+      var phone=f.querySelector('[name=phone]').value.trim();
+      var biz=f.querySelector('[name=biz]').value.trim();
+      var sel=f.querySelector('[name=svc]');
+      var msgEl=document.getElementById('bookMsg');
+      if(!name||!phone||!biz){ msgEl.textContent='الرجاء تعبئة الاسم، ورقم واتساب، واسم النشاط.'; msgEl.hidden=false; return; }
+      msgEl.hidden=true;
+      var text='مرحبًا، أنا '+name+' من '+biz+'.'+(sel.selectedIndex>0?' أحتاج: '+sel.value+'.':'')+' رقمي: '+phone;
+      window.open('https://wa.me/966508889596?text='+encodeURIComponent(text),'_blank','noopener');
+    });
+  })();
+</script>
 </body>
-                                                     </html>
+     </html>
