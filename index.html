@@ -118,12 +118,11 @@ ul{margin:0;padding:0;list-style:none}
 .ticker__track span{display:inline-flex;align-items:center;gap:14px;padding-inline:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);white-space:nowrap}
 .ticker__track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.hero__row{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:28px;padding-top:26px}
-.hero__list{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#CBDCE8;justify-content:flex-start}
-.hero__list li{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(203,220,232,.28);background:rgba(10,17,32,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#E6EEF5}
-.hero__list b{color:var(--acc);font-weight:600;font-size:11.5px;letter-spacing:.06em}
-.rating{display:flex;align-items:center;gap:10px;font-size:14px;color:#D6E4EE}
-.rating b{font-size:clamp(44px,5vw,64px);font-weight:600;line-height:.9;letter-spacing:-.02em;color:#fff}
+
+
+
+
+
 /* floating assistant character (draft) */
 .assist{position:fixed;left:16px;bottom:16px;width:90px;z-index:50;pointer-events:none;
   transition:transform .32s ease;will-change:transform}
@@ -403,7 +402,6 @@ ul{margin:0;padding:0;list-style:none}
   .stats{grid-template-columns:1fr 1fr}
   .acc-grid{grid-template-columns:1fr 1fr}
   .hero{padding-top:104px}
-  .hero__row{gap:18px}
   .btn{height:48px;padding:0 20px;font-size:14px}
   .ftr__grid{grid-template-columns:1fr}
   .book__form{grid-template-columns:1fr}
@@ -435,9 +433,6 @@ body{font-size:17px;line-height:1.6}
 .case{border-radius:18px}
 .gal a{border-radius:18px}
 .gal b{font-size:17px}
-.hero__list{font-size:13.5px}
-.hero__list li{padding:9px 15px}
-.rating b{font-size:clamp(48px,6vw,76.8px);line-height:1.02;letter-spacing:-.02em}
 .stat b{font-size:clamp(32px,4.4vw,58.9px);line-height:1.05}
 .acc-cell b{font-size:clamp(38px,6vw,76.8px);line-height:1;letter-spacing:-.02em}
 @media (max-width:640px){
@@ -609,7 +604,7 @@ body{font-size:17px;line-height:1.6}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media (max-width:1099px){.hero{min-height:0;justify-content:flex-start}}
-@media (max-width:640px){.hero{padding-top:92px}.hero__row{grid-template-columns:1fr;gap:14px}.rating{justify-content:flex-start}}
+@media (max-width:640px){.hero{padding-top:92px}}
 @media (prefers-reduced-motion:reduce){}
 
 /* ===== additions: brief sections, comparison table, calculator ===== */
@@ -757,23 +752,6 @@ body{font-size:17px;line-height:1.6}
     <div class="ticker">
       <div class="ticker__track" id="ticker">
         <span>التسويق بالأداء</span><span>تحسين محركات البحث</span><span>إدارة منصات التواصل</span><span>حملات المؤثرين</span><span>توليد العملاء المحتملين</span><span>نمو المتاجر الإلكترونية</span><span>تطوير المواقع</span><span>الهوية البصرية</span>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="hero__row">
-        <ul class="hero__list">
-          <li><b>01</b>نمو في الزيارات</li>
-          <li><b>02</b>زيادة في الطلبات</li>
-          <li><b>03</b>ظهور أعلى في Google</li>
-          <li><b>04</b>قرارات مبنية على أرقام</li>
-        </ul>
-        <div class="rating" data-rev>
-          <b>30</b>
-          <div>
-            <span style="display:block;font-size:13px">دقيقة جلسة استشارية</span>
-            <span style="display:block;font-size:12px;color:var(--mut-d)">تخرج منها بخطة أولية مكتوبة</span>
-          </div>
-        </div>
       </div>
     </div>
   </div>
