@@ -668,6 +668,11 @@ body{font-size:17px;line-height:1.6}
 .hero__list li{flex:1 1 0;justify-content:center}
 @media (max-width:640px){.hero__list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero__list li{flex:none;justify-content:center}}
 </style>
+<style>
+/* hero ticker: constant-speed loop, pause on hover/focus, frozen for reduced motion */
+.ticker:hover .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ticker__track{animation:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <div id="oldver-badge" style="position:fixed;inset-inline-start:16px;bottom:16px;z-index:999;display:flex;align-items:center;gap:10px;background:#0A1120;color:#fff;font:600 12px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 14px 34px -14px rgba(0,0,0,.6);direction:rtl;max-width:calc(100vw - 32px)"><span>نسخة قديمة للمقارنة — قبل بريف التسع نقاط</span><a href="../" style="color:#2EE6D6;text-decoration:none;border-bottom:1px solid rgba(46,230,214,.5);white-space:nowrap">النسخة الحالية</a></div>
@@ -1396,9 +1401,11 @@ body{font-size:17px;line-height:1.6}
   },{threshold:.5});
   document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
 
-  /* duplicated ticker for seamless loop */
+  /* duplicated ticker for a seamless loop: one extra copy of the eight names,
+     the copy is aria-hidden so screen readers read the list once */
   var tk=document.getElementById('ticker');
-  if(tk){ tk.innerHTML+=tk.innerHTML; }
+  if(tk){[].slice.call(tk.children).forEach(function(el){
+    var c=el.cloneNode(true); c.setAttribute('aria-hidden','true'); tk.appendChild(c);});}
 
   /* pinned services rail */
   var railEl=document.getElementById('rail'), track=document.getElementById('railTrack'), railBar=document.getElementById('railBar');
@@ -1791,4 +1798,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-                </html>
+     </html>
