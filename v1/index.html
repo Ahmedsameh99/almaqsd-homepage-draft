@@ -620,6 +620,16 @@ body{font-size:17px;line-height:1.6}
 #about{padding-top:clamp(40px,4.4vw,64px)}
 .about__fig{margin:clamp(18px,2.2vw,26px) 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper-2)}
 .about__fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+
+/* sector strip: marquee that travels out and back, plus sector icons */
+.logos__marquee{display:flex;width:max-content;direction:ltr;padding-block:2px;animation:sectorSway 34s ease-in-out infinite alternate}
+.logos__mask:hover .logos__marquee,.logos__mask:focus-within .logos__marquee{animation-play-state:paused}
+.logos__track{animation:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:0!important;width:auto}
+.logo{filter:none!important;opacity:1!important;color:#33475C;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 12px;margin-inline-end:12px;font-size:13.5px;gap:8px;line-height:1.3}
+.logo:hover{color:var(--acc-soft)}
+.logo svg{width:16px;height:16px;flex:none;stroke:var(--acc-soft);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sectorSway{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.logos__marquee{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -711,19 +721,36 @@ body{font-size:17px;line-height:1.6}
 </section>
 
 <!-- PLACEHOLDER wordmarks: invented names for layout only, not real clients -->
-<section class="logos" aria-label="عملاء وشركاء (نماذج)">
+<!-- sector strip: generic sector icons, no client logos and no client names -->
+<section class="logos" aria-label="قطاعات نعمل فيها">
   <div class="wrap logos__in">
-    <span class="logos__lbl">عملاء وشركاء</span>
+    <span class="logos__lbl">قطاعات نعمل فيها</span>
     <div class="logos__mask">
-      <div class="logos__track" id="logoTrack">
-        <span class="logo"><i></i>مجموعة الرياض</span>
-        <span class="logo"><i></i>أفق العقارية</span>
-        <span class="logo"><i></i>بيت التمور</span>
-        <span class="logo"><i></i>عيادات النخيل</span>
-        <span class="logo"><i></i>متاجر الواحة</span>
-        <span class="logo"><i></i>مؤسسة الفيصل</span>
-        <span class="logo"><i></i>مطاعم الريف</span>
-        <span class="logo"><i></i>شركة سدرة</span>
+      <div class="logos__marquee">
+        <ul class="logos__track" id="logoTrack">
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>عيادات ومراكز طبية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>متاجر إلكترونية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg>شركات خدمات B2B</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 9h2.2a2.4 2.4 0 0 1 0 4.8H16"/><path d="M7 3.5V5M11 3.5V5M15 3.5V5"/></svg>مطاعم وكافيهات</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-6h5v6"/></svg>عقارات وإسكان</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5Z"/><path d="M7 12v4.2c0 1.3 2.2 2.3 5 2.3s5-1 5-2.3V12"/></svg>تعليم وتدريب</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.6L11.6 20Z"/><path d="M9 13.6 21 4"/></svg>سياحة وسفر</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.4"/><circle cx="6.5" cy="6.5" r="2.4"/><path d="M8.6 15.6 19 4M8.6 8.4 19 20"/></svg>صالونات وعناية شخصية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h16"/><path d="M6.5 17.5v-2.6a5.5 5.5 0 0 1 11 0v2.6"/><path d="M10 5.5h4v2.6"/></svg>مقاولات وصناعة</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>شركات تقنية وناشئة</li>
+        </ul>
+        <ul class="logos__track" aria-hidden="true">
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>عيادات ومراكز طبية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>متاجر إلكترونية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg>شركات خدمات B2B</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 9h2.2a2.4 2.4 0 0 1 0 4.8H16"/><path d="M7 3.5V5M11 3.5V5M15 3.5V5"/></svg>مطاعم وكافيهات</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-6h5v6"/></svg>عقارات وإسكان</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5Z"/><path d="M7 12v4.2c0 1.3 2.2 2.3 5 2.3s5-1 5-2.3V12"/></svg>تعليم وتدريب</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.6L11.6 20Z"/><path d="M9 13.6 21 4"/></svg>سياحة وسفر</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.4"/><circle cx="6.5" cy="6.5" r="2.4"/><path d="M8.6 15.6 19 4M8.6 8.4 19 20"/></svg>صالونات وعناية شخصية</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h16"/><path d="M6.5 17.5v-2.6a5.5 5.5 0 0 1 11 0v2.6"/><path d="M10 5.5h4v2.6"/></svg>مقاولات وصناعة</li>
+        <li class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>شركات تقنية وناشئة</li>
+        </ul>
       </div>
     </div>
   </div>
