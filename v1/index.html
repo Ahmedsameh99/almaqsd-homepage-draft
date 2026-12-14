@@ -615,6 +615,11 @@ body{font-size:17px;line-height:1.6}
 
 /* case-study media: real platform screenshots, cropped to hide account names */
 .case__shot{display:block;width:100%;height:auto;aspect-ratio:1.6/1;object-fit:cover;object-position:center;border-radius:14px;margin-bottom:16px;border:1px solid rgba(233,242,248,.13);background:#0E1A26}
+
+/* about: heading lifted + section photo under the heading */
+#about{padding-top:clamp(40px,4.4vw,64px)}
+.about__fig{margin:clamp(18px,2.2vw,26px) 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper-2)}
+.about__fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
 </style>
 </head>
 <body>
@@ -770,6 +775,10 @@ body{font-size:17px;line-height:1.6}
         <span class="mask"><span>ما نبدأ بالتنفيذ</span></span>
         <span class="mask"><span>قبل ما نفهم نشاطك.</span></span>
       </h2>
+      <!-- photo: Pexels License (free for commercial use, attribution not required) - Thirdman, https://www.pexels.com/photo/7984728/ -->
+      <figure class="about__fig" data-rev>
+        <img src="https://images.pexels.com/photos/7984728/pexels-photo-7984728.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="جلسة مراجعة وفهم لنشاط العميل قبل بدء التنفيذ" loading="lazy" decoding="async" width="1200" height="750">
+      </figure>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px">
       <p class="lead" data-rev>في المقصد نتعامل مع التسويق الإلكتروني كمنظومة واحدة تبدأ بفهم نشاطك، وتحديد جمهورك، وبناء رسالة واضحة، ثم نحوّلها إلى حملات ومحتوى وتجارب رقمية. نشتغل معك كفريق واحد، ونربط بين الاستراتيجية والتنفيذ والقياس.</p>
@@ -1480,4 +1489,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-             </html>
+     </html>
