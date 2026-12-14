@@ -23,7 +23,8 @@ marked class="ph".
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
+<style>.svc__p:not(.svc__p--on){display:none!important}</style>
 </head>
 <body>
 <div id="oldver-badge" style="position:fixed;inset-inline-start:16px;bottom:16px;z-index:999;display:flex;align-items:center;gap:10px;background:#0A1120;color:#fff;font:600 12px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 14px 34px -14px rgba(0,0,0,.6);direction:rtl;max-width:calc(100vw - 32px)"><span>نسخة قديمة للمقارنة — قبل بريف التسع نقاط</span><a href="../" style="color:#2EE6D6;text-decoration:none;border-bottom:1px solid rgba(46,230,214,.5);white-space:nowrap">النسخة الحالية</a></div>
@@ -213,7 +214,7 @@ served as WebP from the Pexels CDN, pre-cropped: 2:1 desktop so Kingdom Centre s
 <li data-rev><span class="numli">03</span><span class="numli__t">تقارير شهرية بأرقام واضحة، لا انطباعات.</span></li>
 <li data-rev><span class="numli">04</span><span class="numli__t">التزام أدنى 3 أشهر، لأن النتائج تحتاج وقتًا قبل أن تُقاس.</span></li>
 </ul>
-<a class="btn btn--dark" href="#method" data-rev style="width:max-content;margin-top:6px">اكتشف المنهجية بالكامل
+<a class="btn btn--dark" href="https://almaqsd.sa/about/" target="_blank" rel="noopener" data-rev style="width:max-content;margin-top:6px">تعرّف على المقصد
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
 </a>
 </div>
@@ -946,23 +947,6 @@ build();
 var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150);});
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(build);}
 })();
-
-/* pinned services rail */
-var railEl=document.getElementById('rail'), track=document.getElementById('railTrack'), railBar=document.getElementById('railBar');
-function rail(){
-if(!railEl||!track) return;
-if(matchMedia('(max-width:1024px)').matches){ track.style.transform=''; return; }
-var r=railEl.getBoundingClientRect();
-var total=railEl.offsetHeight-window.innerHeight;
-var p=Math.min(1,Math.max(0,-r.top/(total||1)));
-var max=Math.max(0, track.scrollWidth-track.parentElement.clientWidth+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')||0)*2);
-track.style.transform='translate3d('+(p*max)+'px,0,0)';
-if(railBar) railBar.style.width=(12+p*88)+'%';
-var cards=track.children, n=cards.length, idx=Math.min(n-1,Math.floor(p*n*1.02));
-for(var k=0;k<n;k++){cards[k].classList.toggle('is-active',k===idx);}
-}
-addEventListener('resize',rail);
-document.querySelectorAll('.card-s').forEach(function(c){ c.addEventListener('mouseenter',function(){ document.querySelectorAll('.card-s').forEach(function(x){x.classList.remove('is-active')}); c.classList.add('is-active'); }); });
 
 /* FAQ accordion */
 document.querySelectorAll('.faq__q').forEach(function(q){
