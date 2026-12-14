@@ -113,11 +113,11 @@ ul{margin:0;padding:0;list-style:none}
 .hero__acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .hero__note{font-size:13px;color:var(--mut-d)}
 .hero__ticker{position:relative;z-index:3;margin-top:auto;padding-top:36px}
-.ticker{overflow:hidden;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding-block:14px}
-.ticker__track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite;direction:ltr}
+.ticker{overflow:hidden;direction:ltr;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding-block:14px}
+.ticker__track{display:flex;gap:0;width:max-content;direction:ltr}
 .ticker__track span{display:inline-flex;align-items:center;gap:14px;padding-inline:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);white-space:nowrap}
 .ticker__track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
-@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes slide{to{transform:translateX(var(--shift,-50%))}}
 .hero__row{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:28px;padding-top:26px}
 .hero__list{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#CBDCE8;justify-content:flex-start}
 .hero__list li{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(203,220,232,.28);background:rgba(10,17,32,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#E6EEF5}
@@ -634,17 +634,19 @@ body{font-size:17px;line-height:1.6}
 /* partners: platform marks in a hairline card grid (social proof, no client names) */
 .partners{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);padding-block:clamp(30px,3.4vw,50px) clamp(32px,3.6vw,54px)}
 .partners__h{font-size:clamp(23px,2.5vw,32px)}
-.partners__grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(16px,2vw,26px);background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.partners__grid{display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(16px,2vw,26px);background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .partner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:clamp(92px,8.4vw,120px);color:var(--ink);border-inline-end:1px solid var(--line);border-block-end:1px solid var(--line);padding:14px 12px}
-.partner:nth-child(3n){border-inline-end:0}
-.partner:nth-child(n+4){border-block-end:0}
+.partner{grid-column:span 2}
+.partner:nth-child(4){grid-column:2/4}
+.partner:nth-child(5){grid-column:4/6}
+.partner:nth-child(3),.partner:nth-child(5){border-inline-end:0}
+.partner:nth-child(4),.partner:nth-child(5){border-block-end:0}
 .partner svg{flex:none;fill:currentColor;color:var(--ink)}
 .partner__mk{width:26px;height:26px}
 .partner__nm{font-size:clamp(15px,1.35vw,18px);font-weight:600;letter-spacing:-.01em;line-height:1}
 .partner__wm{width:clamp(78px,7vw,96px);height:auto}
-.partner__jm{width:40px;height:25px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--font)}
-@media (max-width:640px){.partners__grid{grid-template-columns:repeat(3,1fr)}.partner{min-height:76px;gap:7px;padding:10px 6px}.partner__mk{width:19px;height:19px}.partner__nm{font-size:12.5px}.partner__wm{width:60px}.partner__jm{width:22px;height:22px}}
+@media (max-width:640px){.partners__grid{grid-template-columns:repeat(6,1fr)}.partner{min-height:76px;gap:7px;padding:10px 6px}.partner__mk{width:19px;height:19px}.partner__nm{font-size:12.5px}.partner__wm{width:60px}}
 
 
 /* about: line the lead up with the numbered list text (numbers hang on the right rail) */
@@ -827,7 +829,6 @@ body{font-size:17px;line-height:1.6}
     <h2 class="h2 partners__h" data-rev><span class="mask"><span>شركاؤنا</span></span></h2>
     <div class="partners__grid" data-rev>
       <div class="partner"><svg class="partner__mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><span class="partner__nm">Meta</span></div>
-      <div class="partner"><svg class="partner__jm" viewBox="0 0 42 26" aria-hidden="true"><circle cx="8.6" cy="9.2" r="1.85"/><circle cx="12.8" cy="13" r="1.85"/><circle cx="8.6" cy="16.8" r="1.85"/><circle cx="4.4" cy="13" r="1.85"/><text x="27.5" y="19.4" font-size="20" font-weight="700" fill="currentColor" text-anchor="middle">ج</text></svg><span class="partner__nm">جوجل</span></div>
       <div class="partner"><svg class="partner__mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.862 13.439a1.27 1.27 0 0 0-.81-.555 1.27 1.27 0 0 0-.964.18c-3.422 2.231-6.75 2.231-10.178 0a1.27 1.27 0 0 0-.964-.18 1.283 1.283 0 0 0-.434 2.327c2.142 1.394 4.326 2.1 6.49 2.1 2.166 0 4.348-.706 6.488-2.102a1.27 1.27 0 0 0 .555-.81 1.27 1.27 0 0 0-.18-.964zm5.103 2.82-1.171-9.764a5.24 5.24 0 0 0-5.2-4.614H6.406a5.236 5.236 0 0 0-5.198 4.612l-1.17 9.766a5.235 5.235 0 0 0 5.198 5.86h13.529a5.238 5.238 0 0 0 5.198-5.86zm-3.21 2.4c-.532.6-1.265.929-2.066.929H5.311c-.801 0-1.536-.33-2.066-.929a2.73 2.73 0 0 1-.676-2.16l1.157-9.657A2.764 2.764 0 0 1 6.468 4.41h11.064a2.765 2.765 0 0 1 2.742 2.432l1.157 9.656a2.72 2.72 0 0 1-.676 2.161"/></svg><span class="partner__nm">سلة</span></div>
       <div class="partner"><svg class="partner__mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg><span class="partner__nm">Snapchat</span></div>
       <div class="partner"><svg class="partner__mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="partner__nm">TikTok</span></div>
@@ -1403,9 +1404,50 @@ body{font-size:17px;line-height:1.6}
 
   /* duplicated ticker for a seamless loop: one extra copy of the eight names,
      the copy is aria-hidden so screen readers read the list once */
-  var tk=document.getElementById('ticker');
-  if(tk){[].slice.call(tk.children).forEach(function(el){
-    var c=el.cloneNode(true); c.setAttribute('aria-hidden','true'); tk.appendChild(c);});}
+  /* hero ticker: repeat the item set until the track is at least twice the widest
+     supported viewport, then shift by exactly one copy so the wrap never shows a gap */
+  (function(){
+    var tk=document.getElementById('ticker');
+    if(!tk) return;
+    var orig=[].slice.call(tk.children), n=orig.length;
+    function gap(){var cs=getComputedStyle(tk);return parseFloat(cs.columnGap||cs.gap)||0;}
+    function copyWidth(){
+      var g=gap(), first=orig[0], last=orig[n-1];
+      if(!first||!last) return 0;
+      return (last.offsetLeft+last.offsetWidth+g)-first.offsetLeft;
+    }
+    var anim=null;
+    function start(w){
+      if(anim){anim.cancel();anim=null;}
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      anim=tk.animate([{transform:'translateX(0)'},{transform:'translateX(-'+w+'px)'}],
+        {duration:26000,iterations:Infinity,easing:'linear'});
+      if(!tk.dataset.wired){
+        tk.dataset.wired='1';
+        var pause=function(){if(anim)anim.pause();}, play=function(){if(anim)anim.play();};
+        tk.addEventListener('mouseenter',pause); tk.addEventListener('mouseleave',play);
+        tk.addEventListener('focusin',pause); tk.addEventListener('focusout',play);
+      }
+    }
+    function build(){
+      [].slice.call(tk.children).forEach(function(el){ if(el.dataset.clone==='1') tk.removeChild(el); });
+      var w=copyWidth();
+      if(!w) return;
+      var widest=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0,1920);
+      var copies=Math.max(2,Math.ceil((widest*2)/w)+1);
+      for(var c=1;c<copies;c++){
+        orig.forEach(function(el){
+          var k=el.cloneNode(true); k.setAttribute('aria-hidden','true'); k.dataset.clone='1'; tk.appendChild(k);
+        });
+      }
+      tk.dataset.copies=String(copies);
+      tk.dataset.copyw=String(Math.round(w));
+      start(w);
+    }
+    build();
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150);});
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(build);}
+  })();
 
   /* pinned services rail */
   var railEl=document.getElementById('rail'), track=document.getElementById('railTrack'), railBar=document.getElementById('railBar');
@@ -1798,4 +1840,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-     </html>
+        </html>
