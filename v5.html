@@ -226,6 +226,12 @@ border:1px solid rgba(234,242,248,.16);background:rgba(234,242,248,.05);color:#E
 /* ---------- stats / radar band ---------- */
 .band{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
 .band__head{display:flex;flex-direction:column;gap:20px}
+.nums{display:flex;flex-direction:column;gap:14px}
+.numcard{display:flex;align-items:flex-start;gap:20px;background:linear-gradient(165deg,#101A2E,#0A1120);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px 26px;box-shadow:0 24px 48px -30px rgba(4,10,20,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+.numcard__n{flex:0 0 auto;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(160deg,#FFA33B,var(--acc-2));color:#fff;font-weight:700;font-size:23px;line-height:1;box-shadow:0 12px 26px -12px rgba(255,144,8,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+.numcard__l{margin:0 0 7px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#FFA33B}
+.numcard__b{margin:0;color:#E6EDF6;font-size:15.5px;line-height:1.75}
+@media (max-width:640px){.numcard{padding:18px;gap:14px;border-radius:16px}.numcard__n{width:44px;height:44px;border-radius:13px;font-size:19px}.numcard__b{font-size:14.5px;line-height:1.7}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
 .stat{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:22px 18px 20px;background:linear-gradient(180deg,#fff 0%,rgba(16,172,175,.055) 100%);box-shadow:0 20px 44px -40px rgba(10,17,32,.55)}
 .stat::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--acc)}
@@ -832,14 +838,14 @@ served as WebP from the Pexels CDN, pre-cropped: 2:1 desktop so Kingdom Centre s
 <section class="sec sec--light" id="numbers">
 <div class="wrap band">
 <div class="band__head">
-<p class="shead__num" data-rev>02 — المقصد بالأرقام</p>
-<h2 class="h2" data-rev><span class="mask"><span>الأرقام التي نبني عليها</span></span></h2>
-<p class="lead" data-rev>نعمل مع الشركات والمتاجر والعيادات في السعودية على بناء حضور رقمي يمكن قياسه. كل رقم هنا من داخل نموذج عملنا، وليس من تقديرات تسويقية.</p>
-<div class="stats">
-<div class="stat" data-rev><b data-count="8">8</b><span>خدمات تسويق متكاملة تحت سقف واحد</span></div>
-<div class="stat" data-rev><b data-count="4">4</b><span>مراحل منهجية من الاكتشاف إلى التحسين</span></div>
-<div class="stat" data-rev><b data-count="30">30</b><span>دقيقة جلسة استشارية مجانية</span></div>
-<div class="stat" data-rev><b data-count="3">3</b><span>أشهر أقل مدة التزام نبدأ بها</span></div>
+<p class="shead__num" data-rev>أرقام ضمنت لك نجاحك</p>
+<h2 class="h2" data-rev><span class="mask"><span>معادلة المقصد لصناعة النمو في السوق السعودي</span></span></h2>
+<p class="lead" data-rev>لا نصرف ريالًا قبل أن نحسب عائده؛ ميزانية مدروسة، أرقام واضحة على الطاولة، ومبيعات حقيقية تنعش حسابك.</p>
+<div class="nums">
+<article class="numcard" data-rev>
+<span class="numcard__n">1</span>
+<div><p class="numcard__l">الريادة في السوق السعودي</p><p class="numcard__b">أول شركة سعودية تربط أتعابها وخططها بعائد مبيعاتك الحقيقي، لا بعدد البوستات.</p></div>
+</article>
 </div>
 <p class="note" data-rev>أرقام الأداء (عدد الحملات، العملاء، الميزانيات المُدارة) تُنشر هنا بعد توثيق الفترة والقطاع والمصدر.</p>
 </div>
