@@ -622,13 +622,13 @@ body{font-size:17px;line-height:1.6}
 .about__fig img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
 
 /* sector strip: marquee that travels out and back, plus sector icons */
-.logos__marquee{display:flex;width:max-content;direction:ltr;padding-block:2px;animation:sectorSway 34s ease-in-out infinite alternate}
+.logos__marquee{display:flex;width:max-content;direction:ltr;padding-block:2px;animation:sectorLoop 44s linear infinite}
 .logos__mask:hover .logos__marquee,.logos__mask:focus-within .logos__marquee{animation-play-state:paused}
 .logos__track{animation:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:0!important;width:auto}
 .logo{filter:none!important;opacity:1!important;color:#33475C;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 12px;margin-inline-end:12px;font-size:13.5px;gap:8px;line-height:1.3}
 .logo:hover{color:var(--acc-soft)}
 .logo svg{width:16px;height:16px;flex:none;stroke:var(--acc-soft);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@keyframes sectorSway{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sectorLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.logos__marquee{animation:none;transform:none}}
 
 /* partners: platform marks in a hairline card grid (social proof, no client names) */
@@ -1435,7 +1435,7 @@ body{font-size:17px;line-height:1.6}
 })();
 </script>
 <script>
-(function(){var t=document.getElementById("logoTrack");if(t){t.innerHTML+=t.innerHTML;}})();
+/* marquee: the second <ul class="logos__track" aria-hidden="true"> is the loop copy; no runtime cloning needed */
 </script>
 
 
@@ -1791,4 +1791,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-     </html>
+                </html>
