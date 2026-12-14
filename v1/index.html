@@ -213,7 +213,7 @@ ul{margin:0;padding:0;list-style:none}
 .stat:nth-child(2n) span::before{background:var(--acc-2)}
 .radar{position:relative;aspect-ratio:1/1;border-radius:50%;border:1px solid var(--line);background:
   radial-gradient(circle at 50% 50%,rgba(16,172,175,.10),transparent 62%);
-  display:grid;place-items:center;overflow:hidden}
+  display:grid;place-items:center;overflow:visible}
 .radar::before,.radar::after{content:"";position:absolute;border-radius:50%;border:1px solid var(--line)}
 .radar::before{inset:14%}.radar::after{inset:30%}
 .radar__sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(16,172,175,.42),transparent 28%);animation:sweep 6s linear infinite}
@@ -805,11 +805,11 @@ body{font-size:17px;line-height:1.6}
       <div class="radar__sweep"></div>
       <div class="radar__core"><b>8 خدمات</b><span>قناة نمو واحدة</span></div>
       <span class="radar__dot" style="top:18%;left:26%"></span>
-      <span class="radar__lbl" style="top:13%;left:8%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>تحسين محركات البحث</span>
+      <span class="radar__lbl" style="top:12%;left:19%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>تحسين محركات البحث</span>
       <span class="radar__dot" style="top:34%;left:74%"></span>
       <span class="radar__lbl" style="top:29%;left:62%"><svg viewBox="0 0 24 24"><path d="M4 10.5v3a1 1 0 0 0 1 1h2.2L11 18V6L7.2 9.5H5a1 1 0 0 0-1 1Z"/><path d="M14.5 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>إعلانات مدفوعة</span>
       <span class="radar__dot" style="top:62%;left:16%"></span>
-      <span class="radar__lbl" style="top:57%;left:2%"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-2.5v7L16 13"/></svg>محتوى ومؤثرون</span>
+      <span class="radar__lbl" style="top:57%;left:4.5%"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-2.5v7L16 13"/></svg>محتوى ومؤثرون</span>
       <span class="radar__dot" style="top:76%;left:66%"></span>
       <span class="radar__lbl" style="top:71%;left:52%"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>متاجر إلكترونية</span>
     </div>
@@ -1840,4 +1840,4 @@ body{font-size:17px;line-height:1.6}
 </script>
 
 </body>
-             </html>
+       </html>
