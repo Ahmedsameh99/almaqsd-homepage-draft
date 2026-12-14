@@ -698,3 +698,28 @@ body{font-size:17px;line-height:1.6}
 .ticker:hover .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.ticker__track{animation:none!important;transform:none!important}}
 .logo__im{background:radial-gradient(circle at 78% 24%,rgba(16,172,175,.10) 0 26%,rgba(0,0,0,0) 26.5%),#F3F7F9}@media (max-width:640px){.hero .h1 .hl{line-height:1.42}}
+
+/* partners: brand colour + gentle motion */
+.partner{animation:partnerBob 5.6s var(--ease) infinite;will-change:transform;transition:background .3s ease,box-shadow .3s ease}
+.partner:nth-child(1){animation-delay:0s}
+.partner:nth-child(2){animation-delay:-1.1s}
+.partner:nth-child(3){animation-delay:-2.2s}
+.partner:nth-child(4){animation-delay:-3.3s}
+.partner:nth-child(5){animation-delay:-4.4s}
+.partner:hover{animation:none;transform:translateY(-4px) scale(1.06);background:#F7FAFC;box-shadow:inset 0 0 0 1px rgba(16,172,175,.18)}
+@keyframes partnerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.partner--meta{color:#0866FF}
+.partner--salla{color:#00A57C}
+.partner--snap{color:#0A1120}
+.partner--snap .partner__mk{background:#FFFC00;border-radius:7px;padding:3px;width:32px;height:32px;box-sizing:border-box}
+.partner--tiktok{color:#0A1120}
+.partner--tiktok .partner__mk{filter:drop-shadow(1.5px 0 0 #25F4EE) drop-shadow(-1.5px 0 0 #FE2C55)}
+.partner--google{color:#4285F4}
+.partner--google .partner__wm path:nth-child(1){fill:#EA4335}
+.partner--google .partner__wm path:nth-child(2){fill:#FBBC05}
+.partner--google .partner__wm path:nth-child(3){fill:#4285F4}
+.partner--google .partner__wm path:nth-child(4){fill:#34A853}
+.partner--google .partner__wm path:nth-child(5){fill:#EA4335}
+.partner--google .partner__wm path:nth-child(6){fill:#4285F4}
+@media (max-width:640px){.partner--snap .partner__mk{width:24px;height:24px;padding:2px}}
+@media (prefers-reduced-motion:reduce){.partner{animation:none!important}}
