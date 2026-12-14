@@ -152,6 +152,30 @@ ul{margin:0;padding:0;list-style:none}
 /* floating assistant: click target + chat panel (draft) */
 .assist__btn{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;line-height:0;border-radius:16px}
 .assist__btn:focus-visible{outline:2px solid #63DCDC;outline-offset:5px}
+
+/* teaser bubble above the mascot */
+.assist__teaser{position:absolute;left:0;bottom:100%;margin-bottom:11px;width:max-content;max-width:220px;
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .3s ease,transform .3s ease,visibility .3s;pointer-events:none}
+.assist__teaser.is-in{opacity:1;visibility:visible;transform:none}
+.assist__teaser::after{content:"";position:absolute;bottom:-5px;left:30px;width:10px;height:10px;background:#fff;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:2px}
+.assist__teaserBtn{display:block;width:100%;margin:0;padding:10px 12px;border:1px solid var(--line);background:#fff;
+  border-radius:14px;box-shadow:0 8px 22px rgba(10,17,32,.14);font-family:inherit;font-size:13.5px;line-height:1.5;
+  color:var(--ink);cursor:pointer;pointer-events:auto}
+.assist__teaserBtn:hover{border-color:rgba(16,172,175,.55)}
+.assist__teaserBtn:focus-visible{outline:2px solid #63DCDC;outline-offset:3px}
+.assist__teaserX{position:absolute;top:-7px;left:-7px;width:22px;height:22px;padding:0;border:1px solid var(--line);
+  border-radius:50%;background:#fff;color:var(--mut);font-size:15px;line-height:1;cursor:pointer;pointer-events:auto;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(10,17,32,.12)}
+.assist__teaserX:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .assist__teaser{transform:none;transition:opacity .2s ease,visibility .2s}
+}
+@media (max-width:640px){
+  .assist__teaser{max-width:min(220px,calc(100vw - 26px))}
+}
+
 .achat{position:fixed;left:16px;bottom:112px;z-index:55;width:min(344px,calc(100vw - 32px));pointer-events:none}
 .achat[hidden]{display:none}
 .achat__panel{pointer-events:auto;display:flex;flex-direction:column;max-height:min(58vh,470px);
@@ -1492,7 +1516,11 @@ body{font-size:17px;line-height:1.6}
 
 <!-- floating assistant character (draft) -->
 <div class="assist" id="assistBot">
-  <button class="assist__btn" id="assistBtn" type="button" aria-expanded="false" aria-controls="achat" aria-label="افتح مساعد المقصد">
+<div class="assist__teaser" id="assistTeaser" hidden>
+    <button class="assist__teaserBtn" id="assistTeaserBtn" type="button" aria-label="هلا! وش تبي تعرف عن خدماتنا؟ افتح مساعد المقصد">هلا! وش تبي تعرف عن خدماتنا؟</button>
+    <button class="assist__teaserX" id="assistTeaserX" type="button" aria-label="إغلاق التنبيه" title="إغلاق">&times;</button>
+  </div>
+    <button class="assist__btn" id="assistBtn" type="button" aria-expanded="false" aria-controls="achat" aria-label="افتح مساعد المقصد">
   <div class="assist__bob">
     <div class="assist__tilt">
       <svg class="assist__svg" xmlns="http://www.w3.org/2000/svg" viewBox="100 190 304 272" role="presentation" focusable="false" aria-hidden="true">
@@ -1653,6 +1681,8 @@ body{font-size:17px;line-height:1.6}
   var guard=function(){
     var pnl=document.getElementById('achat'); if(pnl&&!pnl.hidden) return;
     var stack=[bot];
+    var teas=document.getElementById('assistTeaser');
+    if(teas&&!teas.hidden&&teas.classList.contains('is-in')) stack.push(teas);
     var dy=0, i, k, g, h, hr, need;
     for(k=0;k<stack.length;k++){
       g=samples(stack[k],dodgeY); if(!g) continue;
@@ -1666,7 +1696,7 @@ body{font-size:17px;line-height:1.6}
     if(dy>0) dy=0;
     if(dy!==dodgeY){
       dodgeY=dy;
-      for(k=0;k<stack.length;k++){ stack[k].style.transform = dy ? 'translateY('+dy+'px)' : ''; }
+      bot.style.transform = dy ? 'translateY('+dy+'px)' : '';
     }
     for(k=0;k<stack.length;k++){
       var a2=stack[k].getBoundingClientRect();
@@ -1680,6 +1710,7 @@ body{font-size:17px;line-height:1.6}
   window.addEventListener('scroll',guardSoon,{passive:true});
   window.addEventListener('resize',guardSoon,{passive:true});
   window.addEventListener('load',guardSoon);
+  window.addEventListener('assist:recheck',guardSoon);
   setTimeout(guard,700);
 })();
 </script>
@@ -1839,5 +1870,43 @@ body{font-size:17px;line-height:1.6}
 })();
 </script>
 
+<script>
+/* teaser bubble above the mascot: shows once, remembers a dismissal for the session */
+(function(){
+  var teaser=document.getElementById('assistTeaser');
+  var openBtn=document.getElementById('assistTeaserBtn');
+  var xBtn=document.getElementById('assistTeaserX');
+  var panel=document.getElementById('achat');
+  var mainBtn=document.getElementById('assistBtn');
+  if(!teaser||!openBtn||!xBtn||!panel||!mainBtn) return;
+  var KEY='almaqsd.teaser.dismissed';
+  var dismissed=false;
+  try{ dismissed=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  if(dismissed){ teaser.parentNode.removeChild(teaser); return; }
+  var shown=false;
+  function show(){
+    if(dismissed||!panel.hidden) return;
+    teaser.hidden=false;
+    void teaser.offsetWidth;
+    teaser.classList.add('is-in');
+    window.dispatchEvent(new Event('assist:recheck'));
+  }
+  function conceal(){ teaser.classList.remove('is-in'); }
+  setTimeout(function(){ if(!shown){ shown=true; show(); } },2500);
+  openBtn.addEventListener('click',function(){ mainBtn.click(); });
+  xBtn.addEventListener('click',function(){
+    dismissed=true;
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    conceal();
+    setTimeout(function(){ teaser.hidden=true; },320);
+    xBtn.blur();
+  });
+  new MutationObserver(function(){
+    if(!panel.hidden){ conceal(); }
+    else if(shown&&!dismissed){ show(); }
+  }).observe(panel,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+
 </body>
-       </html>
+     </html>
